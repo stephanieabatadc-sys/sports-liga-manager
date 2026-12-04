@@ -110,7 +110,7 @@ section.authx #back{display:block;margin:10px auto 0;padding:4px 8px;background:
       if(!Auth.client) throw new Error('Supabase is not configured.');
       const {data,error}=await Auth.client.auth.signUp({
         email,password:pass,
-        options:{data:{display_name:name},emailRedirectTo:location.origin+'/index.html'}
+        options:{data:{display_name:name},emailRedirectTo:new URL('index.html',location.href).href+'/index.html'}
       });
       if(error) throw error;
       if(data.user&&data.user.identities&&data.user.identities.length===0) throw new Error('This email is already registered. Please log in.');
