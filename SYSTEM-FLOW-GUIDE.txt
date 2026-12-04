@@ -1,0 +1,62 @@
+SPORTS LIGA MANAGER – UPDATED SYSTEM FLOW
+
+WHAT CHANGED
+- Removed the global All / Volleyball / Basketball / Badminton filter from the top bar.
+- Sport is selected once when creating each league. Every league, team, match and score belongs to that league's sport.
+- Added Badminton to the league creation wizard.
+- Added an Officials and Committee step.
+- Improved the dashboard with overview statistics, quick actions, live matches, upcoming matches, leagues and recent results.
+- Added a live team counter while typing team names.
+- Kept the existing local-first PWA structure and Supabase integration starter.
+
+RECOMMENDED USER FLOW
+1. Login
+   - Admin: manages the whole organization and all leagues.
+   - Committee / Scorekeeper: uses their own account and only the permissions assigned by the admin.
+2. Dashboard
+   - Overview cards: active leagues, teams, players, upcoming matches, live matches, completed matches.
+   - Quick actions: create league, manage teams, build schedule, live scoring.
+   - Live matches, upcoming matches, league list and recent results.
+3. Create League
+   1) Choose sport: Volleyball / Basketball / Badminton.
+   2) League details: name, location, season dates, registration deadline, fee, contact, competition format.
+   3) Teams: one team per line; optional coach after a comma. Minimum two teams.
+   4) Schedule: venue, number of courts, first match date/time, interval, automatic fixtures.
+   5) Rules: sport-specific scoring and roster settings.
+   6) Officials and committee: organizer, head referee, scorekeepers, committee contact.
+   7) Review: check the details before publishing.
+   8) Publish: creates teams and fixtures based on the chosen format.
+4. After publishing
+   - Register players for each team.
+   - Assign committee members / scorekeepers to matches (recommended next enhancement).
+   - View the schedule, update match status, enter live scores, finish matches.
+   - Review standings, brackets, announcements and awards.
+5. Close the league
+   - Confirm final scores and standings.
+   - Export / print score sheets and reports.
+   - Mark the league Completed, then archive it when appropriate.
+
+COMMON COMMITTEE ROLES TO SUPPORT
+- League Admin: all configuration and account management.
+- Tournament Director: league details, schedule, teams and reports.
+- Scheduler: fixtures, venue and court assignments.
+- Head Referee: officiating and match disputes.
+- Scorekeeper: assigned match scoring only.
+- Registration Staff: team and player registration.
+- Finance / Treasurer: registration fee and payment records (only if the league collects fees).
+- Public Viewer: published schedules, standings and results only.
+
+BACKEND / DATA RESTORATION RECOMMENDATION
+Use Supabase Auth with individual email + password accounts. Do not share one committee login.
+Each person signs in with their own account. A profile record stores their role and workspace_id. The workspace_id connects all committee members to the same league organization, so the system loads the same shared records after they log in on another device.
+Use database Row Level Security (RLS) to ensure users only access their workspace and allowed actions. Do not put a Supabase service_role key in frontend JavaScript. Only the project URL and publishable/anon key belong in browser code.
+For a production version, add per-league membership and per-match assignments, plus an audit log for score changes and approvals.
+
+RUN LOCALLY
+1. Extract the entire ZIP into a normal folder.
+2. Open the extracted folder in VS Code.
+3. Run index.html using Live Server (do not open it from inside the ZIP).
+4. Supabase is not connected until the project URL/key and database schema are configured.
+
+IMPORTANT
+The updated project is a frontend + backend integration starter. A live Supabase project, schema setup, user profiles, workspace membership, RLS policies and real-account testing are still required before production use.

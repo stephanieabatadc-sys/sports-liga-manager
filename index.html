@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Liga Manager</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0F1E3A"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<style>
+section.authx .authcard{width:min(400px,92vw);box-sizing:border-box;padding:28px 28px 22px;border-radius:18px;background:#fff!important;color:#0F1E3A!important;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+section.authx .badge{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#0F1E3A;box-shadow:0 6px 16px rgba(15,30,58,.35)}
+section.authx .brand{margin:0;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
+section.authx .sports{margin:6px 0 0;text-align:center;font-size:1.35rem;letter-spacing:.35em}
+section.authx h2{margin:10px 0 4px;text-align:center;font-size:1.6rem;color:#0F1E3A!important}
+section.authx .sub{margin:0 0 4px;text-align:center;color:#64748b;font-size:.9rem}
+section.authx #mode{display:none}
+section.authx .uf{display:block;position:relative;margin:16px 0 0;font-size:.82rem;font-weight:600;color:#475569!important}
+section.authx .uf input{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;padding:9px 38px 9px 0;border:0!important;border-bottom:2px solid #cbd5e1!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none;font-size:1rem;font-weight:500;color:#0F1E3A!important}
+section.authx .uf:not(.pw) input{padding-right:0}
+section.authx .uf input:focus{border-bottom-color:#0F1E3A!important}
+section.authx .eye{position:absolute;right:0;bottom:7px;background:none!important;border:0!important;padding:4px;cursor:pointer;color:#64748b!important;line-height:0;box-shadow:none}
+section.authx .eye svg{width:22px;height:22px}
+section.authx .errt,section.authx .okt{min-height:1.2em;margin:12px 0 0;text-align:center;font-size:.9rem}
+section.authx .okt{color:#15803d}
+section.authx .full{display:block;width:100%;margin:14px 0 0;padding:12px 16px;font-size:1rem}
+section.authx .switch{margin:16px 0 0;text-align:center;font-size:.9rem;color:#475569}
+section.authx .switch a{color:#0F1E3A;font-weight:700;text-decoration:underline}
+section.authx .switch.small{margin-top:8px;font-size:.8rem}
+section.authx .switch.small a{color:#64748b;font-weight:600;text-decoration:none}
+section.authx #back{display:block;margin:10px auto 0;padding:4px 8px;background:none!important;border:0!important;box-shadow:none;color:#64748b!important;font-size:.82rem;cursor:pointer}
+</style></head><body>
+
+<section id="welcome" class="center"><div class="logo">🏆</div><h1>Sports Liga Manager</h1><p>Run volleyball, basketball and badminton leagues: schedules, live scoring and standings, online or offline.</p><div><button class="btn light" id="start">Get started</button></div></section>
+
+<section id="login" class="center authx" hidden>
+  <form id="lf" class="card authcard" novalidate>
+    <div class="badge">🏆</div>
+    <p class="brand">Sports Liga Manager</p>
+    <p class="sports">🏐🏀🏸</p>
+    <h2 id="auth-title">Login Now</h2>
+    <p class="sub" id="auth-sub">Welcome back! Log in to manage your leagues.</p>
+    <p id="mode" class="warn"></p>
+    <input type="radio" name="role" value="scorekeeper" id="role-user" checked hidden>
+    <input type="radio" name="role" value="admin" id="role-admin" hidden>
+    <label class="uf">Email<input id="u" type="email" autocomplete="username" placeholder="name@example.com" required></label>
+    <label class="uf pw">Password<input id="p" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show or hide password"></button></label>
+    <input type="checkbox" id="sh" hidden>
+    <p id="le" class="errt" role="alert"></p>
+    <button type="submit" class="btn full" id="login-btn">Log in</button>
+    <p class="switch" id="user-links">Don't have an account? <a href="#" id="to-signup">Sign up</a></p>
+    <p class="switch small" id="admin-entry"><a href="#admin">Admin login</a></p>
+    <p class="switch" id="admin-links" hidden><a href="#">← Back to user login</a></p>
+    <button type="button" id="back">Back</button>
+  </form>
+</section>
+
+<section id="signup" class="center authx" hidden>
+  <form id="sf" class="card authcard" novalidate>
+    <div class="badge">🏆</div>
+    <p class="brand">Sports Liga Manager</p>
+    <p class="sports">🏐🏀🏸</p>
+    <h2>Sign Up Now</h2>
+    <p class="sub">Create your committee account.</p>
+    <label class="uf">Name<input id="su-name" type="text" autocomplete="name"></label>
+    <label class="uf">Email<input id="su-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label class="uf pw">Password (8+ characters)<input id="su-pass" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="su-pass" aria-label="Show or hide password"></button></label>
+    <label class="uf pw">Confirm password<input id="su-confirm" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="su-confirm" aria-label="Show or hide password"></button></label>
+    <p id="su-msg" class="errt" role="alert"></p>
+    <button type="submit" class="btn full" id="su-btn">Sign up</button>
+    <p class="switch">Already have an account? <a href="#" id="su-back">Log in</a></p>
+  </form>
+</section>
+
+<div id="app" hidden><aside id="nav"></aside><main><header class="top"><span id="sp"></span><span id="net" class="b"></span><button class="btn ghost dk" id="th" aria-label="Toggle theme">◐</button></header><div id="view"></div></main><aside id="right"></aside></div>
+<div id="toast" role="status"></div><dialog id="dlg"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="db.js"></script><script src="auth.js"></script><script src="app.js"></script><script src="extras.js"></script><script src="extras2.js"></script>
+<script>
+(function(){
+  const g=id=>document.getElementById(id);
+  const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  function setMode(admin){
+    g('role-admin').checked=admin; g('role-user').checked=!admin;
+    g('auth-title').textContent=admin?'Admin Login':'Login Now';
+    g('auth-sub').textContent=admin?'Administrator access only.':'Welcome back! Log in to manage your leagues.';
+    g('user-links').hidden=admin; g('admin-entry').hidden=admin; g('admin-links').hidden=!admin;
+    g('le').textContent='';
+  }
+  function fromHash(){ setMode(location.hash==='#admin'); }
+  addEventListener('hashchange',fromHash);
+  if(location.hash==='#admin'){ g('welcome').hidden=true; g('login').hidden=false; }
+  fromHash();
+
+  g('to-signup').addEventListener('click',e=>{e.preventDefault();g('su-msg').textContent='';g('login').hidden=true;g('signup').hidden=false;});
+  g('su-back').addEventListener('click',e=>{e.preventDefault();g('signup').hidden=true;g('login').hidden=false;});
+
+  g('eye').innerHTML=EYE;
+  g('eye').addEventListener('click',()=>{const sh=g('sh');sh.checked=!sh.checked;sh.dispatchEvent(new Event('change'));g('eye').innerHTML=sh.checked?EYE_OFF:EYE;});
+  document.querySelectorAll('[data-eye]').forEach(b=>{
+    b.innerHTML=EYE;
+    b.addEventListener('click',()=>{const i=g(b.dataset.eye),show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYE_OFF:EYE;});
+  });
+
+  g('sf').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=g('su-msg'),btn=g('su-btn');
+    const name=g('su-name').value.trim(),email=g('su-email').value.trim(),pass=g('su-pass').value,confirm=g('su-confirm').value;
+    msg.className='errt';
+    if(!name||!email){msg.textContent='Please enter your name and email.';return;}
+    if(pass.length<8){msg.textContent='Password must be at least 8 characters.';return;}
+    if(pass!==confirm){msg.textContent='Passwords do not match.';return;}
+    btn.disabled=true;msg.textContent='';
+    try{
+      if(!Auth.client) await Auth.init();
+      if(!Auth.client) throw new Error('Supabase is not configured.');
+      const {data,error}=await Auth.client.auth.signUp({
+        email,password:pass,
+        options:{data:{display_name:name},emailRedirectTo:location.origin+'/index.html'}
+      });
+      if(error) throw error;
+      if(data.user&&data.user.identities&&data.user.identities.length===0) throw new Error('This email is already registered. Please log in.');
+      msg.className='okt';
+      msg.textContent='Account created! We sent a verification link to your email. Click it (check spam too), then log in.';
+      g('sf').reset();
+    }catch(err){
+      msg.className='errt';
+      msg.textContent=err.message||'Could not create the account.';
+    }finally{btn.disabled=false;}
+  });
+})();
+</script>
+</body></html>

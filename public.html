@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Liga Manager - Public</title>
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f1f5f9;color:#0F1E3A}
+header{background:#0F1E3A;color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;color:#cbd5e1;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0F1E3A;cursor:pointer}
+button.on{background:#0F1E3A;color:#fff;border-color:#0F1E3A}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mut{color:#64748b;font-size:.85rem}.sc{font-size:1.3rem;font-weight:800}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#e2e8f0}
+.tag.Live{background:#fee2e2;color:#991b1b}.tag.Completed{background:#dcfce7;color:#166534}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #eef2f7}
+th{font-size:.72rem;text-transform:uppercase;color:#64748b}td.l,th.l{text-align:left}
+h3{margin:18px 0 4px}
+</style></head><body>
+<header><h1>🏆 Sports Liga Manager</h1><p>Public schedules, live scores and standings</p></header>
+<main>
+<div class="bar"><select id="lg"></select><button data-t="games" class="on">Games</button><button data-t="stand">Standings</button><button data-t="news">News</button><button id="rf">Refresh</button></div>
+<div id="out">Loading...</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://waypkreewooipufczkvj.supabase.co','sb_publishable_0CwlLlyLNuhFrmST6ndCJg_o4GMoOk9');
+let S={matches:[],leagues:[],teams:[],news:[]},TAB='games',LG='all';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=id=>(S.teams.find(t=>t.id===id)||{}).name||'TBD';
+function calc(m){const ev=m.events;if(m.sport==='basketball'){const per=Array.from({length:m.period},()=>[0,0]);ev.forEach(e=>per[e.per-1][e.t==='a'?0:1]+=e.p);const t=per.reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]);return{per,tot:t,pts:t,cur:t,g:[]}}
+ const r=m.rules,g=[],w=[0,0];let a=0,b=0;for(const e of ev){e.t==='a'?a++:b++;const need=g.length===r.bestOf-1?r.decider:r.target,mx=Math.max(a,b);if((mx>=need&&Math.abs(a-b)>=r.margin)||(r.cap&&mx>=r.cap)){g.push([a,b]);a>b?w[0]++:w[1]++;a=b=0}}
+ const pa=ev.filter(e=>e.t==='a').length;return{g,cur:[a,b],tot:w,pts:[pa,ev.length-pa]}}
+function stand(l){
+  const t={};S.teams.filter(x=>x.league===l.id).forEach(x=>t[x.id]={id:x.id,n:x.name,p:0,w:0,l:0,pf:0,pa:0});
+  S.matches.filter(m=>m.league===l.id&&m.status==='completed'&&m.a&&m.b).forEach(m=>{
+    const A=t[m.a],B=t[m.b];if(!A||!B)return;A.p++;B.p++;let aw;
+    if(m.forfeit){aw=m.forfeit==='b'}else{const r=calc(m);A.pf+=r.pts[0];A.pa+=r.pts[1];B.pf+=r.pts[1];B.pa+=r.pts[0];aw=r.tot[0]>r.tot[1]}
+    if(aw){A.w++;B.l++}else{B.w++;A.l++}});
+  const ov=l.stOv||{},ru=l.rules||{};
+  return Object.values(t).map(x=>{const o=ov[x.id];if(o){x.p=+o.p||0;x.w=+o.w||0;x.l=+o.l||0;x.pf=+o.pf||0;x.pa=+o.pa||0}
+    return{...x,pts:x.w*(ru.winPts??2)+x.l*(ru.lossPts??0)}}).sort((x,y)=>y.pts-x.pts||y.w-x.w||(y.pf-y.pa)-(x.pf-x.pa));}
+function card(m){
+  const live=m.status==='live',done=m.status==='completed',r=m.events&&m.a&&m.b?calc(m):null;
+  const score=m.forfeit?'FF':(live||done)&&r?r.tot[0]+' - '+r.tot[1]:'';
+  const detail=m.sport!=='basketball'&&r&&r.g.length?r.g.map(g=>g[0]+'-'+g[1]).join(', '):'';
+  const st=m.forfeit?'Forfeit':done?'Completed':live?'Live':m.status==='postponed'?'Postponed':m.status==='cancelled'?'Cancelled':'Upcoming';
+  return `<div class="card row"><div><b>${esc(nm(m.a))}</b> vs <b>${esc(nm(m.b))}</b><div class="mut">${new Date(m.at).toLocaleString()} at ${esc(m.court||'TBD')}${detail?' · '+detail:''}${m.reason&&m.status!=='upcoming'?' · '+esc(m.reason):''}</div></div><div><span class="sc">${score}</span> <span class="tag ${st}">${st}</span></div></div>`}
+function draw(){
+  const L=S.leagues.filter(l=>LG==='all'||l.id===LG),ids=new Set(L.map(l=>l.id));
+  let h='';
+  if(TAB==='games'){
+    const q=S.matches.filter(m=>ids.has(m.league)&&m.a&&m.b).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    const live=q.filter(m=>m.status==='live'),up=q.filter(m=>['upcoming','postponed'].includes(m.status)),res=q.filter(m=>['completed','cancelled'].includes(m.status)).reverse();
+    h=(live.length?'<h3>Live now</h3>'+live.map(card).join(''):'')+'<h3>Upcoming</h3>'+(up.map(card).join('')||'<div class="card mut">No upcoming games.</div>')+'<h3>Results</h3>'+(res.map(card).join('')||'<div class="card mut">No results yet.</div>');
+  }else if(TAB==='stand'){
+    h=L.map(l=>{const r=stand(l);return `<div class="card"><h3 style="margin-top:0">${esc(l.name)}</h3><table><tr><th>#</th><th class="l">Team</th><th>GP</th><th>W</th><th>L</th><th>Pts</th><th>PD</th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(x.n)}</b></td><td>${x.p}</td><td>${x.w}</td><td>${x.l}</td><td><b>${x.pts}</b></td><td>${x.pf-x.pa}</td></tr>`).join('')}</table></div>`}).join('')||'<div class="card mut">No standings yet.</div>';
+  }else{
+    h=S.news.sort((a,b)=>b.at-a.at).map(n=>`<div class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><div class="mut">${new Date(n.at).toLocaleDateString()}</div></div>`).join('')||'<div class="card mut">No announcements.</div>';
+  }
+  $('out').innerHTML=h;
+}
+async function load(){
+  const {data,error}=await sb.rpc('public_snapshot');
+  if(error){$('out').innerHTML='<div class="card">Could not load data: '+esc(error.message)+'</div>';return}
+  S={matches:data.matches||[],leagues:data.leagues||[],teams:data.teams||[],news:data.news||[]};
+  const cur=LG;$('lg').innerHTML='<option value="all">All leagues</option>'+S.leagues.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');$('lg').value=S.leagues.some(l=>l.id===cur)?cur:'all';LG=$('lg').value;
+  draw();
+}
+$('lg').onchange=e=>{LG=e.target.value;draw()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('rf').onclick=load;
+load();setInterval(load,30000);
+</script></body></html>

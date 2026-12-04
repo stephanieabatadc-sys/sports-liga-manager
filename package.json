@@ -1,0 +1,6 @@
+{
+  "name": "sports-liga-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sports Liga Manager PWA with Supabase backend starter"
+}

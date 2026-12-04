@@ -1,0 +1,39 @@
+SPORTS LIGA MANAGER – SCHEDULING & SPORT WORKSPACE UPDATE
+
+WHAT CHANGED
+1. Added separate Basketball and Volleyball workspaces in the left navigation.
+   - The same login/account can switch between both workspaces.
+   - Each workspace filters leagues, teams, matches and results to that sport.
+   - The main Dashboard remains the combined organization overview.
+   - New league creation from a sport workspace starts with that sport selected.
+2. Removed badminton from the new league sport-selection choices. Existing older badminton records are not deleted.
+3. Reworked league setup scheduling:
+   - Enter multiple game dates, one date per line.
+   - Choose the first game time (default 09:00).
+   - Choose number of courts and minutes between games.
+   - Automatic fixture generation creates draft matches, not immediately published matches.
+   - Fixtures are distributed across the selected dates.
+   - If automatic generation is disabled, add matches manually.
+4. Added Edit schedule to each upcoming match. Admin/league owner can change date, time, court and scorekeeper.
+5. Schedule page groups matches by date.
+6. Publishing asks which league to publish, so drafts from other leagues are not accidentally published.
+7. Updated the standalone Generate draft fixtures flow to accept multiple comma-separated game dates and a chosen start time.
+
+HOW TO USE THE NEW SCHEDULE
+- During Create League, go to Schedule & game days.
+- Enter dates such as:
+  2026-12-05
+  2026-12-06
+  2026-12-12
+- Set First game time to 09:00 (or your preferred time).
+- Set available courts and the gap between games.
+- Keep Generate a draft schedule automatically checked, or uncheck it to create matches manually.
+- Publish the league. Generated fixtures remain drafts.
+- Open Match schedule, review each fixture, and click Edit schedule to adjust date/time/court.
+- Click Publish schedule and select the league when ready.
+
+IMPORTANT
+- This is a frontend/local-data update based on the previous Sports Liga Manager flow-update project.
+- Supabase backend still needs to be configured and tested with your own project credentials.
+- If using Supabase, apply any schema migrations required by the previous README before testing shared committee accounts.
+- Test with a copy of your data first. Do not overwrite your only backup.
