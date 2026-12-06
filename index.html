@@ -1,11 +1,112 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sports Liga Manager</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0F1E3A"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Liga Manager</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F1E3A">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liga Manager">
+<script>(function(){try{var p=localStorage.getItem('slm_theme_pref')||(localStorage.getItem('slm_theme')==='dark'?'dark':'light');var d=p==='dark'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.dataset.theme='dark'}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="enhance.css">
 <style>
+/* ===== Landing page ===== */
+#welcome.ld{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;z-index:5;background:#f4f7fb;color:#0F1E3A;scroll-behavior:smooth;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+#welcome.ld *{box-sizing:border-box}
+#welcome.ld[hidden]{display:none!important}
+.ld-hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.ld-left{display:flex;flex-direction:column;padding:0 clamp(24px,5vw,76px)}
+.ld-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0}
+.ld-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.ld-logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#0F1E3A;font-size:1.25rem}
+.ld-links{display:flex;gap:26px;font-size:.93rem;font-weight:600}
+.ld-links a{color:#0F1E3A;text-decoration:none;opacity:.75;transition:opacity .15s,color .15s}
+.ld-links a:hover{opacity:1;color:#27498f}
+.ld-copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0 60px}
+#welcome.ld h1{margin:0;font-size:clamp(2.5rem,4.6vw,3.7rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;color:#0F1E3A}
+.ld-lead{margin:22px 0 0;max-width:460px;color:#475569;font-size:1.06rem;line-height:1.6}
+.ld-pills{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.ld-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid #d5dfee;background:#fff;color:#0F1E3A;font:inherit;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.ld-pill:hover{border-color:#27498f;transform:translateY(-1px)}
+.ld-pill.on{background:#eaf1ff;border-color:#27498f;color:#1b3563}
+.ld-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:30px 0 0}
+.ld-cta{display:inline-flex;align-items:center;justify-content:center;min-width:170px;background:#0F1E3A;color:#fff;border:0;border-radius:999px;padding:17px 34px;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;box-shadow:0 12px 28px rgba(15,30,58,.28);transition:background .2s,transform .2s,box-shadow .2s}
+.ld-cta:hover{background:#27498f;transform:translateY(-2px);box-shadow:0 16px 34px rgba(39,73,143,.35)}
+.ld-cta:focus-visible,.ld-signin:focus-visible,.ld-link:focus-visible,.ld-pill:focus-visible{outline:3px solid #8fc1ff;outline-offset:3px}
+.ld-link{background:none;border:0;color:#0F1E3A;font:inherit;font-weight:700;cursor:pointer;padding:8px 2px;border-bottom:2px solid transparent;transition:border-color .15s}
+.ld-link:hover{border-color:#27498f}
+.ld-actions p{margin:0!important;font-size:.92rem}
+.ld-actions p a{color:#475569!important}
+.ld-right{position:relative;overflow:hidden;min-height:560px;background:linear-gradient(160deg,#2c539f 0%,#1b3563 52%,#0F1E3A 100%);border-top-left-radius:55% 50%;border-bottom-left-radius:55% 50%}
+.ld-signin{position:absolute;top:26px;right:clamp(24px,4vw,56px);z-index:3;padding:11px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background .18s,color .18s}
+.ld-signin:hover{background:#fff;color:#0F1E3A}
+.ld-card{position:absolute;background:#fff;color:#0F1E3A;border-radius:22px;box-shadow:0 24px 56px rgba(4,10,26,.38);transition:transform .25s}
+.ld-card:hover{transform:translateY(-5px)}
+.ld-c1{left:15%;top:13%;width:152px;padding:18px 14px 14px;text-align:center}
+.ld-c1 .ic{display:flex;align-items:center;justify-content:center;width:88px;height:88px;margin:0 auto 8px;border-radius:50%;background:#eef3ff;font-size:2.7rem}
+.ld-c1 .ok{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#dcfce7;color:#166534;font-size:.72rem;font-weight:700}
+.ld-c1 small{color:#64748b;font-size:.72rem}
+.ld-mascot{position:absolute;right:9%;top:10%;display:flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.16);font-size:4.7rem;transform:rotate(-8deg);transition:transform .25s}
+.ld-mascot:hover{transform:rotate(0) scale(1.04)}
+.ld-mascot i{position:absolute;top:2px;right:-14px;padding:5px 11px;border-radius:12px;background:#fff;color:#0F1E3A;font-style:normal;font-weight:800;font-size:.82rem;transform:rotate(9deg);white-space:nowrap}
+.ld-c2{left:20%;right:7%;bottom:12%;padding:20px 22px}
+.ld-c2h{display:flex;justify-content:space-between;align-items:center}
+.ld-c2h b{font-size:1.15rem}
+.ld-chip{padding:3px 11px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;font-size:.7rem;font-weight:600}
+.ld-board{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:16px 0 10px}
+.ld-board b{display:block;font-size:.95rem}
+.ld-sc{font-size:2.8rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.ld-dash{color:#94a3b8;font-weight:700}
+.ld-mt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #eef2f7;padding-top:10px;font-size:.78rem;color:#64748b}
+.ld-c3{right:12%;bottom:4%;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;font-size:.82rem}
+.ld-c3 b{display:block}
+.ld-c3 small{color:#64748b}
+@keyframes ld-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.ld-c1,.ld-mascot,.ld-c2,.ld-c3{animation:ld-in .7s cubic-bezier(.2,.7,.2,1) both}
+.ld-c1{animation-delay:.1s}.ld-mascot{animation-delay:.25s}.ld-c2{animation-delay:.4s}.ld-c3{animation-delay:.6s}
+.ld-sec{padding:84px clamp(24px,5vw,76px) 0;background:#fff;color:#0F1E3A}
+.ld-sec:nth-of-type(odd){background:#f4f7fb}
+.ld-sec h2{margin:0 0 10px;font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.025em;color:#0F1E3A}
+.ld-sec>p{margin:0 0 34px;max-width:560px;color:#475569;line-height:1.6}
+.ld-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid #d5dfee;border-left:1px solid #d5dfee}
+.ld-feat div{padding:26px 24px 30px;border-right:1px solid #d5dfee;border-bottom:1px solid #d5dfee;background:#fff;transition:background .2s}
+.ld-feat div:hover{background:#eaf1ff}
+.ld-feat span{font-size:1.6rem}
+.ld-feat h3{margin:12px 0 6px;font-size:1.08rem;color:#0F1E3A}
+.ld-feat p{margin:0;color:#475569;line-height:1.55;font-size:.95rem}
+.ld-steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.ld-steps li{counter-increment:s;padding-top:18px;border-top:3px solid #27498f}
+.ld-steps li::before{content:counter(s);display:block;margin-bottom:8px;font-size:1.9rem;font-weight:800;color:#27498f}
+.ld-steps b{display:block;margin-bottom:4px}
+.ld-steps span{color:#475569;line-height:1.5;font-size:.95rem}
+.ld-foot{margin-top:84px;padding:30px clamp(24px,5vw,76px);background:#0F1E3A;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.ld-foot b{color:#fff}
+.ld-foot button{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.ld-foot button:hover{background:#fff;color:#0F1E3A}
+@media (max-width:900px){
+  .ld-hero{grid-template-columns:1fr;min-height:0}
+  .ld-links{display:none}
+  .ld-copy{padding-bottom:40px}
+  .ld-right{min-height:540px;border-radius:50% 50% 0 0 / 90px 90px 0 0}
+  .ld-signin{display:none}
+  .ld-c1{left:6%;top:12%}
+  .ld-mascot{right:5%;top:8%;width:120px;height:120px;font-size:3.7rem}
+  .ld-c2{left:6%;right:6%;bottom:16%}
+  .ld-c3{right:6%;bottom:4%}
+}
+@media (max-width:520px){.ld-c1{width:128px}.ld-c3{display:none}.ld-c2{bottom:8%}}
+
+/* ===== Login / sign up / password screens ===== */
 section.authx .authcard{width:min(400px,92vw);box-sizing:border-box;padding:28px 28px 22px;border-radius:18px;background:#fff!important;color:#0F1E3A!important;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 section.authx .badge{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#0F1E3A;box-shadow:0 6px 16px rgba(15,30,58,.35)}
-section.authx .brand{margin:0;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
-section.authx .sports{margin:6px 0 0;text-align:center;font-size:1.35rem;letter-spacing:.35em}
+section.authx .brand{margin:0;text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:#64748b}
 section.authx h2{margin:10px 0 4px;text-align:center;font-size:1.6rem;color:#0F1E3A!important}
-section.authx .sub{margin:0 0 4px;text-align:center;color:#64748b;font-size:.9rem}
+section.authx .sub{margin:0 0 4px;text-align:center;color:#64748b;font-size:.92rem}
 section.authx #mode{display:none}
 section.authx .uf{display:block;position:relative;margin:16px 0 0;font-size:.82rem;font-weight:600;color:#475569!important}
 section.authx .uf input{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;padding:9px 38px 9px 0;border:0!important;border-bottom:2px solid #cbd5e1!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none;font-size:1rem;font-weight:500;color:#0F1E3A!important}
@@ -15,45 +116,116 @@ section.authx .eye{position:absolute;right:0;bottom:7px;background:none!importan
 section.authx .eye svg{width:22px;height:22px}
 section.authx .errt,section.authx .okt{min-height:1.2em;margin:12px 0 0;text-align:center;font-size:.9rem}
 section.authx .okt{color:#15803d}
+section.authx .okt:empty{display:none}
 section.authx .full{display:block;width:100%;margin:14px 0 0;padding:12px 16px;font-size:1rem}
 section.authx .switch{margin:16px 0 0;text-align:center;font-size:.9rem;color:#475569}
 section.authx .switch a{color:#0F1E3A;font-weight:700;text-decoration:underline}
 section.authx .switch.small{margin-top:8px;font-size:.8rem}
 section.authx .switch.small a{color:#64748b;font-weight:600;text-decoration:none}
+section.authx .fgt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 0;font-size:.85rem}
+section.authx .fgt a{color:#27498f;font-weight:700;text-decoration:none}
+section.authx .fgt a:hover{text-decoration:underline}
+section.authx .fgt label{display:flex;align-items:center;gap:6px;color:#475569;font-weight:500;cursor:pointer}
 section.authx #back{display:block;margin:10px auto 0;padding:4px 8px;background:none!important;border:0!important;box-shadow:none;color:#64748b!important;font-size:.82rem;cursor:pointer}
-</style></head><body>
+section.authx .big-ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:6px auto 10px;border-radius:50%;background:#eaf1ff;font-size:2rem}
+section.authx .big-ic.ok{background:#dcfce7}
+section.authx .center-t{text-align:center;color:#475569;line-height:1.55;margin:6px 0 0}
+</style>
+</head>
+<body>
 
-<section id="welcome" class="center"><div class="logo">🏆</div><h1>Sports Liga Manager</h1><p>Run volleyball, basketball leagues: Schedules, Live Scoring and Standings, online or offline.</p><div><button class="btn light" id="start">Get started</button></div></section>
+<!-- ============ Landing page ============ -->
+<section id="welcome" class="ld">
+  <div class="ld-hero">
+    <div class="ld-left">
+      <header class="ld-nav">
+        <div class="ld-brand"><span class="ld-logo">🏆</span><span>Sports Liga Manager</span></div>
+        <nav class="ld-links" aria-label="Page sections"><a href="#ld-feat">Features</a><a href="#ld-how">How it works</a></nav>
+      </header>
+      <div class="ld-copy">
+        <h1>Run your league.<br>Score every game.</h1>
+        <p class="ld-lead">Sports Liga Manager helps committees schedule matches, score games live and publish standings for basketball and volleyball leagues, online or offline.</p>
+        <div class="ld-pills" role="group" aria-label="Preview a sport">
+          <button class="ld-pill on" data-sport="basketball">🏀 Basketball</button>
+          <button class="ld-pill" data-sport="volleyball">🏐 Volleyball</button>
+        </div>
+        <div class="ld-actions">
+          <button class="ld-cta" id="start">Sign in</button>
+          <button class="ld-link" id="ld-create">Create account</button>
+        </div>
+      </div>
+    </div>
+    <div class="ld-right">
+      <button class="ld-signin" id="ld-signin">Sign in</button>
+      <div class="ld-card ld-c1"><span class="ok">✓</span><div class="ic">🏆</div><small>Result confirmed</small></div>
+      <div class="ld-mascot" aria-hidden="true"><span id="pv-emoji">🏀</span><i id="pv-say">Swish!</i></div>
+      <div class="ld-card ld-c2">
+        <div class="ld-c2h"><b>Live scoring</b><span class="ld-chip">Preview</span></div>
+        <div class="ld-board"><div><b id="pv-a">Eagles</b><div class="ld-sc" id="pv-sa">64</div></div><span class="ld-dash">-</span><div><b id="pv-b">Sharks</b><div class="ld-sc" id="pv-sb">58</div></div></div>
+        <div class="ld-mt"><span id="pv-meta">Quarter 3, 4:12 left</span><span>Next: Titans vs Wolves, 3:00 PM</span></div>
+      </div>
+      <div class="ld-card ld-c3"><span style="font-size:1.4rem">🥇</span><div><b>Eagles</b><small>8 wins, 2 losses</small></div></div>
+    </div>
+  </div>
 
+  <div class="ld-sec" id="ld-feat">
+    <h2>Everything a league committee needs</h2>
+    <p>One place to plan the season, run match day and share the results.</p>
+    <div class="ld-feat">
+      <div><span>📅</span><h3>Schedules and fixtures</h3><p>Build round-robin, home-and-away or knockout fixtures, then move any match to a new date, time or venue.</p></div>
+      <div><span>⏱️</span><h3>Live scoring</h3><p>Score games point by point with the rules for each sport built in, including sets, quarters and the clock.</p></div>
+      <div><span>📊</span><h3>Standings and brackets</h3><p>Standings update when a match is finished, and knockout winners move to the next round on their own.</p></div>
+      <div><span>👥</span><h3>Teams and players</h3><p>Register rosters, add players one by one or in a list, and keep positions up to date.</p></div>
+      <div><span>📄</span><h3>Scorecards and reports</h3><p>Download official scorecards and match reports as PDF or Word.</p></div>
+      <div><span>📲</span><h3>Works offline</h3><p>Install it on a phone or laptop. Changes are saved on the device and sync when you are back online.</p></div>
+    </div>
+  </div>
+
+  <div class="ld-sec" id="ld-how">
+    <h2>How it works</h2>
+    <p>From sign-up to final whistle in four steps.</p>
+    <ol class="ld-steps">
+      <li><b>Create your account</b><span>Sign up with your email and verify it.</span></li>
+      <li><b>Set up a league</b><span>Choose the sport, add teams, set game days and rules.</span></li>
+      <li><b>Run match day</b><span>Open a match, score it live and finish it.</span></li>
+      <li><b>Share the results</b><span>Standings update and scorecards are ready to download.</span></li>
+    </ol>
+  </div>
+
+  <footer class="ld-foot"><span><b>Sports Liga Manager</b> · League management for basketball and volleyball</span><button id="ld-foot-in">Sign in</button></footer>
+</section>
+
+<!-- ============ Log in ============ -->
 <section id="login" class="center authx" hidden>
   <form id="lf" class="card authcard" novalidate>
     <div class="badge">🏆</div>
     <p class="brand">Sports Liga Manager</p>
-    <p class="sports">🏐🏀</p>
-    <h2 id="auth-title">Login Now</h2>
-    <p class="sub" id="auth-sub">Welcome back! Log in to manage your leagues.</p>
+    <h2 id="auth-title">Log in</h2>
+    <p class="sub" id="auth-sub">Welcome back. Log in to manage your leagues.</p>
     <p id="mode" class="warn"></p>
     <input type="radio" name="role" value="scorekeeper" id="role-user" checked hidden>
     <input type="radio" name="role" value="admin" id="role-admin" hidden>
     <label class="uf">Email<input id="u" type="email" autocomplete="username" placeholder="name@example.com" required></label>
     <label class="uf pw">Password<input id="p" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="Show or hide password"></button></label>
     <input type="checkbox" id="sh" hidden>
+    <div class="fgt"><label><input type="checkbox" id="rem"> Remember my email</label><a href="#" id="to-forgot">Forgot password?</a></div>
+    <p id="login-note" class="okt" role="status"></p>
     <p id="le" class="errt" role="alert"></p>
     <button type="submit" class="btn full" id="login-btn">Log in</button>
     <p class="switch" id="user-links">Don't have an account? <a href="#" id="to-signup">Sign up</a></p>
     <p class="switch small" id="admin-entry"><a href="#admin">Admin login</a></p>
-    <p class="switch" id="admin-links" hidden><a href="#">← Back to user login</a></p>
-    <button type="button" id="back">Back</button>
+    <p class="switch" id="admin-links" hidden><a href="#">Back to user login</a></p>
+    <button type="button" id="back">Back to home</button>
   </form>
 </section>
 
+<!-- ============ Sign up ============ -->
 <section id="signup" class="center authx" hidden>
   <form id="sf" class="card authcard" novalidate>
     <div class="badge">🏆</div>
     <p class="brand">Sports Liga Manager</p>
-    <p class="sports">🏐🏀</p>
-    <h2>Sign Up Now</h2>
-    <p class="sub">Create your committee account.</p>
+    <h2>Create account</h2>
+    <p class="sub">Sign up as a committee member.</p>
     <label class="uf">Name<input id="su-name" type="text" autocomplete="name"></label>
     <label class="uf">Email<input id="su-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
     <label class="uf pw">Password (8+ characters)<input id="su-pass" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="su-pass" aria-label="Show or hide password"></button></label>
@@ -64,64 +236,237 @@ section.authx #back{display:block;margin:10px auto 0;padding:4px 8px;background:
   </form>
 </section>
 
+<!-- ============ Forgot password: enter email ============ -->
+<section id="forgot" class="center authx" hidden>
+  <form id="ff" class="card authcard" novalidate>
+    <div class="badge">🏆</div>
+    <p class="brand">Sports Liga Manager</p>
+    <h2>Forgot password?</h2>
+    <p class="sub">Enter the email you registered with and we will send you a link to reset your password.</p>
+    <label class="uf">Email<input id="fp-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+    <p id="fp-msg" class="errt" role="alert"></p>
+    <button type="submit" class="btn full" id="fp-btn">Send reset link</button>
+    <p class="switch"><a href="#" id="fp-back">Back to login</a></p>
+  </form>
+</section>
+
+<!-- ============ Forgot password: link sent ============ -->
+<section id="forgotSent" class="center authx" hidden>
+  <div class="card authcard">
+    <div class="big-ic">✉️</div>
+    <h2>Check your email</h2>
+    <p class="center-t">If an account exists for <b id="fs-email"></b>, a password reset link is on its way. It can take a few minutes. Check your spam folder too.</p>
+    <p id="fs-msg" class="errt" role="alert"></p>
+    <button type="button" class="btn full" id="fs-login">Back to login</button>
+    <p class="switch">Did not get it? <a href="#" id="fs-resend">Send again</a></p>
+  </div>
+</section>
+
+<!-- ============ Reset password ============ -->
+<section id="reset" class="center authx" hidden>
+  <form id="rf2" class="card authcard" novalidate>
+    <div class="badge">🏆</div>
+    <p class="brand">Sports Liga Manager</p>
+    <h2>Set a new password</h2>
+    <p class="sub">Choose a new password for your account.</p>
+    <label class="uf pw">New password (8+ characters)<input id="rs-pass" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="rs-pass" aria-label="Show or hide password"></button></label>
+    <label class="uf pw">Confirm new password<input id="rs-confirm" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="rs-confirm" aria-label="Show or hide password"></button></label>
+    <p id="rs-msg" class="errt" role="alert"></p>
+    <button type="submit" class="btn full" id="rs-btn">Update password</button>
+  </form>
+</section>
+
+<!-- ============ Password updated ============ -->
+<section id="resetDone" class="center authx" hidden>
+  <div class="card authcard">
+    <div class="big-ic ok">✓</div>
+    <h2>Password updated</h2>
+    <p class="center-t">Your password has been changed. Log in with your new password.</p>
+    <button type="button" class="btn full" id="rd-login">Back to login</button>
+  </div>
+</section>
+
+<!-- ============ Application ============ -->
 <div id="app" hidden><aside id="nav"></aside><main><header class="top"><span id="sp"></span><span id="net" class="b"></span><button class="btn ghost dk" id="th" aria-label="Toggle theme">◐</button></header><div id="view"></div></main><aside id="right"></aside></div>
 <div id="toast" role="status"></div><dialog id="dlg"></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="db.js"></script><script src="auth.js"></script><script src="app.js"></script><script src="extras.js"></script><script src="extras2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+<script src="auth.js"></script>
+<script>
+/* Password recovery: do not auto-enter the app when the page was opened from a reset link. */
+(function(){
+  window.__recovery=/type=recovery/.test(location.hash)||/type=recovery/.test(location.search);
+  if(typeof Auth==='undefined')return;
+  var oi=Auth.init;
+  Auth.init=async function(){
+    var had=!!this.client;
+    var c=await oi.call(this);
+    if(!had&&this.client&&this.client.auth&&!this.__rl){
+      this.__rl=1;
+      this.client.auth.onAuthStateChange(function(ev){
+        if(ev==='PASSWORD_RECOVERY'){window.__recovery=true;if(window.__showReset)window.__showReset()}
+      });
+    }
+    return c;
+  };
+  var rr=Auth.restore;
+  Auth.restore=async function(){
+    if(window.__recovery){await this.init();return null}
+    return rr.call(this);
+  };
+})();
+</script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="extras2.js"></script>
+<script src="install.js"></script>
+<script src="matches.js"></script>
+<script src="players.js"></script>
+<script src="account.js"></script>
 <script>
 (function(){
   const g=id=>document.getElementById(id);
+  const SECTIONS=['welcome','login','signup','forgot','forgotSent','reset','resetDone'];
+  function show(id){SECTIONS.forEach(s=>{const el=g(s);if(el)el.hidden=s!==id})}
+  const redirectTo=()=>new URL('index.html',location.href).href;
   const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
+  /* ----- landing page ----- */
+  const SPORTS={
+    basketball:{emoji:'🏀',say:'Swish!',a:'Eagles',b:'Sharks',sa:64,sb:58,meta:'Quarter 3, 4:12 left'},
+    volleyball:{emoji:'🏐',say:'Spike!',a:'Eagles',b:'Sharks',sa:21,sb:18,meta:'Set 2 of 3, Court 1'}
+  };
+  document.querySelectorAll('[data-sport]').forEach(b=>b.addEventListener('click',()=>{
+    const s=SPORTS[b.dataset.sport];
+    document.querySelectorAll('[data-sport]').forEach(x=>x.classList.toggle('on',x===b));
+    g('pv-emoji').textContent=s.emoji;g('pv-say').textContent=s.say;g('pv-a').textContent=s.a;g('pv-b').textContent=s.b;
+    g('pv-sa').textContent=s.sa;g('pv-sb').textContent=s.sb;g('pv-meta').textContent=s.meta;
+  }));
+  const goLogin=()=>g('start').click();
+  g('ld-signin').addEventListener('click',goLogin);
+  g('ld-foot-in').addEventListener('click',()=>{g('welcome').scrollTo({top:0});goLogin()});
+  g('ld-create').addEventListener('click',()=>{goLogin();g('to-signup').click()});
+
+  /* ----- login / admin ----- */
   function setMode(admin){
-    g('role-admin').checked=admin; g('role-user').checked=!admin;
-    g('auth-title').textContent=admin?'Admin Login':'Login Now';
-    g('auth-sub').textContent=admin?'Administrator access only.':'Welcome back! Log in to manage your leagues.';
-    g('user-links').hidden=admin; g('admin-entry').hidden=admin; g('admin-links').hidden=!admin;
+    g('role-admin').checked=admin;g('role-user').checked=!admin;
+    g('auth-title').textContent=admin?'Admin login':'Log in';
+    g('auth-sub').textContent=admin?'Administrator access only.':'Welcome back. Log in to manage your leagues.';
+    g('user-links').hidden=admin;g('admin-entry').hidden=admin;g('admin-links').hidden=!admin;
     g('le').textContent='';
   }
-  function fromHash(){ setMode(location.hash==='#admin'); }
+  const fromHash=()=>{if(location.hash==='#admin'||location.hash===''||location.hash.indexOf('#ld-')===0)setMode(location.hash==='#admin')};
   addEventListener('hashchange',fromHash);
-  if(location.hash==='#admin'){ g('welcome').hidden=true; g('login').hidden=false; }
-  fromHash();
+  setMode(location.hash==='#admin');
+  if(location.hash==='#admin')show('login');
 
-  g('to-signup').addEventListener('click',e=>{e.preventDefault();g('su-msg').textContent='';g('login').hidden=true;g('signup').hidden=false;});
-  g('su-back').addEventListener('click',e=>{e.preventDefault();g('signup').hidden=true;g('login').hidden=false;});
+  /* remember my email (the browser's own password manager handles saving the password) */
+  try{const e=localStorage.getItem('slm_email');if(e){g('u').value=e;g('rem').checked=true}}catch(_){}
+  g('lf').addEventListener('submit',()=>{try{if(g('rem').checked)localStorage.setItem('slm_email',g('u').value.trim());else localStorage.removeItem('slm_email')}catch(_){}});
 
+  g('to-signup').addEventListener('click',e=>{e.preventDefault();g('su-msg').textContent='';show('signup')});
+  g('su-back').addEventListener('click',e=>{e.preventDefault();show('login')});
+
+  /* ----- show / hide password icons ----- */
   g('eye').innerHTML=EYE;
-  g('eye').addEventListener('click',()=>{const sh=g('sh');sh.checked=!sh.checked;sh.dispatchEvent(new Event('change'));g('eye').innerHTML=sh.checked?EYE_OFF:EYE;});
+  g('eye').addEventListener('click',()=>{const sh=g('sh');sh.checked=!sh.checked;sh.dispatchEvent(new Event('change'));g('eye').innerHTML=sh.checked?EYE_OFF:EYE});
   document.querySelectorAll('[data-eye]').forEach(b=>{
     b.innerHTML=EYE;
-    b.addEventListener('click',()=>{const i=g(b.dataset.eye),show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYE_OFF:EYE;});
+    b.addEventListener('click',()=>{const i=g(b.dataset.eye),s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?EYE_OFF:EYE});
   });
 
+  /* ----- sign up ----- */
   g('sf').addEventListener('submit',async e=>{
     e.preventDefault();
     const msg=g('su-msg'),btn=g('su-btn');
     const name=g('su-name').value.trim(),email=g('su-email').value.trim(),pass=g('su-pass').value,confirm=g('su-confirm').value;
     msg.className='errt';
-    if(!name||!email){msg.textContent='Please enter your name and email.';return;}
-    if(pass.length<8){msg.textContent='Password must be at least 8 characters.';return;}
-    if(pass!==confirm){msg.textContent='Passwords do not match.';return;}
+    if(!name||!email){msg.textContent='Please enter your name and email.';return}
+    if(pass.length<8){msg.textContent='Password must be at least 8 characters.';return}
+    if(pass!==confirm){msg.textContent='Passwords do not match.';return}
     btn.disabled=true;msg.textContent='';
     try{
-      if(!Auth.client) await Auth.init();
-      if(!Auth.client) throw new Error('Supabase is not configured.');
-      const {data,error}=await Auth.client.auth.signUp({
-        email,password:pass,
-        options:{data:{display_name:name},emailRedirectTo:new URL('index.html',location.href).href+'/index.html'}
-      });
-      if(error) throw error;
-      if(data.user&&data.user.identities&&data.user.identities.length===0) throw new Error('This email is already registered. Please log in.');
+      if(!Auth.client)await Auth.init();
+      if(!Auth.client)throw new Error('Supabase is not configured.');
+      const {data,error}=await Auth.client.auth.signUp({email,password:pass,options:{data:{display_name:name},emailRedirectTo:redirectTo()}});
+      if(error)throw error;
+      if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('This email is already registered. Please log in.');
       msg.className='okt';
-      msg.textContent='Account created! We sent a verification link to your email. Click it (check spam too), then log in.';
+      msg.textContent='Account created. We sent a verification link to your email. Click it (check spam too), then log in.';
       g('sf').reset();
-    }catch(err){
-      msg.className='errt';
-      msg.textContent=err.message||'Could not create the account.';
-    }finally{btn.disabled=false;}
+    }catch(err){msg.className='errt';msg.textContent=err.message||'Could not create the account.'}
+    finally{btn.disabled=false}
   });
+
+  /* ----- forgot password (Supabase password recovery) ----- */
+  let resetEmail='';
+  async function sendReset(email){
+    if(!Auth.client)await Auth.init();
+    if(!Auth.client)throw new Error('Password reset needs the online Supabase connection, which is not configured.');
+    const {error}=await Auth.client.auth.resetPasswordForEmail(email,{redirectTo:redirectTo()});
+    if(error)throw error;
+  }
+  g('to-forgot').addEventListener('click',e=>{e.preventDefault();g('fp-msg').textContent='';g('fp-email').value=g('u').value.trim();show('forgot')});
+  g('fp-back').addEventListener('click',e=>{e.preventDefault();show('login')});
+  g('ff').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=g('fp-msg'),btn=g('fp-btn'),email=g('fp-email').value.trim();
+    msg.className='errt';msg.textContent='';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Enter a valid email address.';return}
+    btn.disabled=true;
+    try{await sendReset(email);resetEmail=email;g('fs-email').textContent=email;g('fs-msg').textContent='';show('forgotSent')}
+    catch(err){msg.textContent=err.message||'Could not send the reset email. Try again in a few minutes.'}
+    finally{btn.disabled=false}
+  });
+  g('fs-login').addEventListener('click',()=>show('login'));
+  g('fs-resend').addEventListener('click',async e=>{
+    e.preventDefault();const m=g('fs-msg');m.className='errt';m.textContent='';
+    try{await sendReset(resetEmail);m.className='okt';m.textContent='Sent again. Check your inbox.'}
+    catch(err){m.textContent=err.message||'Could not send the email.'}
+  });
+
+  /* ----- reset password page (opened from the email link) ----- */
+  window.__showReset=function(){
+    SECTIONS.forEach(s=>{const el=g(s);if(el)el.hidden=true});
+    g('app').hidden=true;g('reset').hidden=false;g('rs-msg').textContent='';
+  };
+  if(window.__recovery)window.__showReset();
+  g('rf2').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=g('rs-msg'),btn=g('rs-btn'),p1=g('rs-pass').value,p2=g('rs-confirm').value;
+    msg.className='errt';msg.textContent='';
+    if(p1.length<8){msg.textContent='Password must be at least 8 characters.';return}
+    if(p1!==p2){msg.textContent='Passwords do not match.';return}
+    const ok=window.exConfirm?await window.exConfirm({title:'Save new password?',message:'Your password will be changed. Use the new password the next time you log in.',cancel:'Cancel',ok:'Yes, Save Password'}):true;
+    if(!ok)return;
+    btn.disabled=true;
+    try{
+      if(!Auth.client)await Auth.init();
+      const {data:s}=await Auth.client.auth.getSession();
+      if(!s||!s.session)throw new Error('This reset link has expired. Request a new one from the login page.');
+      const {error}=await Auth.client.auth.updateUser({password:p1});
+      if(error)throw error;
+      try{await Auth.client.auth.signOut()}catch(_){}
+      window.__recovery=false;
+      try{history.replaceState(null,'',location.pathname)}catch(_){}
+      g('rf2').reset();show('resetDone');
+    }catch(err){msg.textContent=err.message||'Could not update the password.'}
+    finally{btn.disabled=false}
+  });
+  g('rd-login').addEventListener('click',()=>{g('login-note').textContent='Password updated. Log in with your new password.';show('login')});
+
+  /* ----- expired or invalid reset link ----- */
+  try{
+    const hp=new URLSearchParams(location.hash.replace(/^#/,'')+'&'+location.search.replace(/^\?/,''));
+    if(hp.get('error')||hp.get('error_code')){
+      show('forgot');
+      g('fp-msg').textContent='This reset link is invalid or has expired. Enter your email to get a new one.';
+      history.replaceState(null,'',location.pathname);
+    }
+  }catch(_){}
 })();
 </script>
-</body></html>
+</body>
+</html>

@@ -55,7 +55,7 @@ html[data-theme="dark"] .ex-lnk{color:var(--ex-acc)}
 html[data-theme="dark"] .ex-back{color:var(--ex-acc)}
 .ex-sec{margin:22px 0 8px;font-weight:700;font-size:.82rem;color:var(--ex-mut)}
 .ex-list{background:var(--ex-card);border:1px solid var(--ex-line);border-radius:16px;overflow:hidden}
-.ex-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:transparent;border:0;border-bottom:1px solid var(--ex-line);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.ex-row{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:transparent;border:0;border-bottom:1px solid var(--ex-line);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .15s}
 .ex-row:last-child{border-bottom:0}
 button.ex-row:hover{background:var(--ex-hover)}
 div.ex-row{cursor:default}
