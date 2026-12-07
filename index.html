@@ -14,6 +14,7 @@
 <script>(function(){try{var p=localStorage.getItem('slm_theme_pref')||(localStorage.getItem('slm_theme')==='dark'?'dark':'light');var d=p==='dark'||(p==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.dataset.theme='dark'}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="enhance.css">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* ===== Landing page ===== */
 #welcome.ld{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;z-index:5;background:#f4f7fb;color:#0F1E3A;scroll-behavior:smooth;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
@@ -125,7 +126,9 @@ section.authx .switch.small a{color:#64748b;font-weight:600;text-decoration:none
 section.authx .fgt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 0;font-size:.85rem}
 section.authx .fgt a{color:#27498f;font-weight:700;text-decoration:none}
 section.authx .fgt a:hover{text-decoration:underline}
-section.authx .fgt label{display:flex;align-items:center;gap:6px;color:#475569;font-weight:500;cursor:pointer}
+section.authx .fgt label{display:flex;align-items:center;gap:8px;margin:0;color:#475569;font-weight:500;font-size:.85rem;white-space:nowrap;cursor:pointer}
+section.authx .fgt label input[type=checkbox]{width:16px;height:16px;min-height:0;margin:0;padding:0;flex:none;accent-color:#0F1E3A;cursor:pointer}
+section.authx .fgt a{white-space:nowrap}
 section.authx #back{display:block;margin:10px auto 0;padding:4px 8px;background:none!important;border:0!important;box-shadow:none;color:#64748b!important;font-size:.82rem;cursor:pointer}
 section.authx .big-ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:6px auto 10px;border-radius:50%;background:#eaf1ff;font-size:2rem}
 section.authx .big-ic.ok{background:#dcfce7}
@@ -324,6 +327,7 @@ section.authx .center-t{text-align:center;color:#475569;line-height:1.55;margin:
 <script src="matches.js"></script>
 <script src="players.js"></script>
 <script src="account.js"></script>
+<script src="nav.js"></script>
 <script>
 (function(){
   const g=id=>document.getElementById(id);
