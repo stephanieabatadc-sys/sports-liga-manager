@@ -4,7 +4,7 @@
    The position is optional and is saved in the existing players records (field "pos"),
    so no database change is needed. Load after extras2.js. */
 (function(){
-const VB_POS=['Outside Hitter','Opposite Hitter','Setter','Middle Blocker','Libero','Service Specialist'];
+const VB_POS=['Outside Hitter','Opposite Hitter','Setter','Middle Blocker','Libero','Defensive Specialist','Service Specialist'];
 const VB_ABBR={OH:'Outside Hitter',OPP:'Opposite Hitter',OP:'Opposite Hitter',S:'Setter',MB:'Middle Blocker',L:'Libero',SS:'Service Specialist'};
 
 const sportOfTeam=tid=>{const t=D.teams.find(x=>x.id===tid);return t?(lg(t.league).sport||''):''};
@@ -18,7 +18,7 @@ function posField(tid,cur){
   if(sportOfTeam(tid)==='volleyball'){
     const canon=canonVb(cur)||cur||'';
     const extra=canon&&!VB_POS.includes(canon)?[canon]:[];
-    return `<label>Player Position <small class="h">(optional)</small><select name="pos"><option value="">Not set</option>${[...VB_POS,...extra].map(p=>`<option value="${esc(p)}"${p===canon?' selected':''}>${esc(p)}</option>`).join('')}</select></label>`;
+    return `<label>Player Position <small class="h">(required)</small><select name="pos" required><option value="">Select position</option>${[...VB_POS,...extra].map(p=>`<option value="${esc(p)}"${p===canon?' selected':''}>${esc(p)}</option>`).join('')}</select></label>`;
   }
   return `<label>Position (optional)<input name="pos" value="${esc(cur||'')}" autocomplete="off"></label>`;
 }
@@ -52,6 +52,7 @@ X.addPlayer=async tid=>{
   const v=await playerDialog({title:'Add player',team:guess});
   if(!v)return;
   if(!v.name.trim()||v.no==='')return toast('Name and jersey number are required',1);
+  if(sportOfTeam(v.team)==='volleyball'&&!v.pos)return toast('Select a volleyball player position.',1);
   const t=D.teams.find(x=>x.id===v.team),r=D.players.filter(p=>p.team===v.team),lim=(lg(t.league).rules||{}).roster||20;
   if(r.length>=lim)return toast(`Roster limit (${lim}) reached for ${t.name}`,1);
   if(r.some(p=>p.no==+v.no))return toast('That jersey number is taken on this team',1);
@@ -67,6 +68,7 @@ X.editP=async id=>{
   const v=await playerDialog({title:'Edit player',team:p.team,p,teams:mates});
   if(!v)return;
   if(!v.name.trim()||v.no==='')return toast('Name and jersey number are required',1);
+  if(sportOfTeam(v.team)==='volleyball'&&!v.pos)return toast('Select a volleyball player position.',1);
   const others=D.players.filter(x=>x.team===v.team&&x.id!==p.id);
   if(others.some(x=>x.no==+v.no))return toast('That jersey number is taken on that team',1);
   const lim=(lg(t.league).rules||{}).roster||20;

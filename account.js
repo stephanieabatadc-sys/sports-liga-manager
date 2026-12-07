@@ -12,10 +12,12 @@ const roleName=()=>adm()?'Administrator':'Committee Member';
 const emailOf=()=>(U&&(U.email||U.username))||'';
 
 /* ---------- generic confirmation dialog ---------- */
+const ICON_OUT='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>';
+/* Centered layout: icon, title, message, then the main button on top and Cancel underneath. */
 function confirmBox(o){
   return new Promise(res=>{
     const d=$id('dlg');
-    d.innerHTML=`<form method="dialog"><h3>${esc(o.title)}</h3><p>${esc(o.message)}</p><div class="row"><button class="btn ghost dk" value="x" formnovalidate>${esc(o.cancel||'Cancel')}</button><button class="btn" value="ok">${esc(o.ok||'OK')}</button></div></form>`;
+    d.innerHTML=`<form method="dialog" class="cfm">${o.icon?`<div class="cfm-ic${o.danger?' bad':''}">${o.icon}</div>`:''}<h3>${esc(o.title)}</h3><p>${esc(o.message)}</p><button class="btn cfm-b${o.danger?' danger':''}" value="ok">${esc(o.ok||'OK')}</button><button class="btn ghost dk cfm-b" value="x" formnovalidate${o.danger?' autofocus':''}>${esc(o.cancel||'Cancel')}</button></form>`;
     d.returnValue='';
     d.onclose=()=>res(d.returnValue==='ok');
     d.showModal();
@@ -388,7 +390,7 @@ X.rpMail=()=>{
 const _out=X.out;
 X.out=async()=>{
   closePops();
-  const ok=await confirmBox({title:'Log out?',message:'Are you sure you want to log out of Sports Liga Manager?',cancel:'Cancel',ok:'Yes, Log Out'});
+  const ok=await confirmBox({title:'Log out?',message:'Are you sure you want to log out of Sports Liga Manager?',cancel:'Cancel',ok:'Yes, Log Out',icon:ICON_OUT});
   if(!ok)return;
   await _out();
   V='dashboard';LID=null;

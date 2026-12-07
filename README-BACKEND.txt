@@ -112,3 +112,23 @@ For a first version, keep it simple: one Admin account per organizer and one ind
 - Cloud storage is the shared source of truth for accounts in the same workspace.
 - Do not rely only on browser storage: clearing browser data or changing devices can remove local-only demo data.
 - Schedule database backups from Supabase and periodically export a JSON copy.
+
+
+UI ENHANCEMENTS (December 2026)
+- New navy-blue responsive landing page.
+- Forgot-password email flow and reset-password screen use Supabase Auth.
+  Add the deployed website URL and local development URL to Supabase Auth
+  > URL Configuration > Redirect URLs. The reset redirect uses index.html#reset-password.
+- Profile, change-password, dark-mode and Help & Support screens.
+- Notification center derives reminders/results/announcements from the existing
+  workspace data. Read state and preferences are currently stored per user in
+  this browser; this is not a server-pushed or cross-device notification service.
+- All Matches, Upcoming, Ongoing and Completed match views use existing matches.
+- Volleyball player positions are selected from a dropdown and saved in the
+  existing players.pos field. No database migration is required for this field.
+- Existing Supabase tables and app_records schema are retained. No SQL migration
+  is included or required for these UI changes.
+
+IMPORTANT: After updating files in your GitHub-connected project, test locally,
+then commit/push and allow your hosting provider to deploy. Supabase password
+recovery requires the correct redirect URL to be allow-listed in Supabase.

@@ -34,7 +34,7 @@ const Auth = {
     // Database roles "committee" and "user" are treated as the app's committee/scorekeeper role.
     const appRole=(['committee','user'].includes(data.role)?'scorekeeper':data.role);
     const profile={id:user.id,user_id:user.id,email:user.email,username:user.email,
-      name:data.display_name||user.email,role:appRole,workspace_id:data.workspace_id};
+      name:user.user_metadata?.display_name||data.display_name||user.email,role:appRole,workspace_id:data.workspace_id};
     localStorage.setItem('slm_profile_cache_'+user.id,JSON.stringify(profile));
     return profile;
   },

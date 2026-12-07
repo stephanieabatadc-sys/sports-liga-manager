@@ -64,3 +64,15 @@ Script order in `index.html` matters: `app.js`, `extras.js`, `extras2.js`, `inst
 - Contact details in Help & Support are set by an administrator in Settings and stored on that device.
 - Report a Problem opens your email app or copies the report. There is no ticket system.
 - The PDF library needs internet the first time it is used.
+
+## Update 2.1: sidebar, sport pages and dialogs
+
+New files: `nav.js`, `nav.css`. Changed: `index.html`, `account.js`, `sw.js`.
+
+- Sidebar rebuilt: Overview (League Dashboard, Leagues), League Operations (Sports, Matches, League Tools, Committee, Reports), Account (Settings), then Log out at the bottom. Search box, collapsible rail, dropdowns stay open while you navigate. On phones it is a slide-in menu (hamburger button).
+- Log out and other confirmations: centered, main button on top, Cancel below.
+- Login: "Remember my email" row fixed.
+- Basketball and Volleyball workspaces: Quick actions, and a Delete button beside Open league.
+- Teams, Schedule, Live scoring, Standings, Brackets, Awards, Committee and Reports show a Basketball label and a Volleyball label so the sports are not mixed.
+- League Dashboard restyled (greeting, summary tiles, Needs your attention, Today).
+- Script order: ... `account.js`, then `nav.js`. Hard refresh after uploading.
