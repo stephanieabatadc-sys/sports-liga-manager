@@ -134,6 +134,8 @@ section.authx .big-ic{display:flex;align-items:center;justify-content:center;wid
 section.authx .big-ic.ok{background:#dcfce7}
 section.authx .center-t{text-align:center;color:#475569;line-height:1.55;margin:6px 0 0}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="ui.css">
 </head>
 <body>
 
@@ -142,32 +144,28 @@ section.authx .center-t{text-align:center;color:#475569;line-height:1.55;margin:
   <div class="ld-hero">
     <div class="ld-left">
       <header class="ld-nav">
-        <div class="ld-brand"><span class="ld-logo">🏆</span><span>Sports Liga Manager</span></div>
+        <div class="ld-brand"><img class="ld-logo" src="icons/icon-192.png" alt=""><span>Sports Liga Manager</span></div>
         <nav class="ld-links" aria-label="Page sections"><a href="#ld-feat">Features</a><a href="#ld-how">How it works</a></nav>
       </header>
       <div class="ld-copy">
-        <h1>Run your league.<br>Score every game.</h1>
+        <img class="ld-badge" src="images/logo.png" alt="Sports Liga Manager, established 2026">
+        <h1>Run Your League.<br>Score Every Game.</h1>
         <p class="ld-lead">Sports Liga Manager helps committees schedule matches, score games live and publish standings for basketball and volleyball leagues, online or offline.</p>
-        <div class="ld-pills" role="group" aria-label="Preview a sport">
-          <button class="ld-pill on" data-sport="basketball">🏀 Basketball</button>
-          <button class="ld-pill" data-sport="volleyball">🏐 Volleyball</button>
-        </div>
         <div class="ld-actions">
           <button class="ld-cta" id="start">Sign in</button>
           <button class="ld-link" id="ld-create">Create account</button>
+          <button type="button" class="ld-install" id="ld-install" hidden>⤓ Install App</button>
         </div>
       </div>
     </div>
     <div class="ld-right">
       <button class="ld-signin" id="ld-signin">Sign in</button>
-      <div class="ld-card ld-c1"><span class="ok">✓</span><div class="ic">🏆</div><small>Result confirmed</small></div>
-      <div class="ld-mascot" aria-hidden="true"><span id="pv-emoji">🏀</span><i id="pv-say">Swish!</i></div>
-      <div class="ld-card ld-c2">
-        <div class="ld-c2h"><b>Live scoring</b><span class="ld-chip">Preview</span></div>
-        <div class="ld-board"><div><b id="pv-a">Eagles</b><div class="ld-sc" id="pv-sa">64</div></div><span class="ld-dash">-</span><div><b id="pv-b">Sharks</b><div class="ld-sc" id="pv-sb">58</div></div></div>
-        <div class="ld-mt"><span id="pv-meta">Quarter 3, 4:12 left</span><span>Next: Titans vs Wolves, 3:00 PM</span></div>
-      </div>
-      <div class="ld-card ld-c3"><span style="font-size:1.4rem">🥇</span><div><b>Eagles</b><small>8 wins, 2 losses</small></div></div>
+      <div class="ld-balls ld-stage">
+<img class="ath a1" src="images/athlete-volleyball.png" alt="Volleyball player spiking" onerror="this.remove()">
+<img class="ath a2" src="images/athlete-basketball.png" alt="Basketball player dunking" onerror="this.remove()">
+<img class="ball b1" src="images/ball-basket.png" alt="Basketball">
+<img class="ball b2" src="images/ball-volley.png" alt="Volleyball">
+</div>
     </div>
   </div>
 
@@ -321,13 +319,14 @@ section.authx .center-t{text-align:center;color:#475569;line-height:1.55;margin:
 })();
 </script>
 <script src="app.js"></script>
-<script src="extras.js"></script>
 <script src="extras2.js"></script>
-<script src="install.js"></script>
 <script src="matches.js"></script>
 <script src="players.js"></script>
 <script src="account.js"></script>
 <script src="nav.js"></script>
+<script src="live.js"></script>
+<script src="forms.js"></script>
+<script src="ui.js"></script>
 <script>
 (function(){
   const g=id=>document.getElementById(id);

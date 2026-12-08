@@ -240,7 +240,7 @@ function drawSheet(doc,mo,first){
   y+=17;doc.setFont('helvetica','bold');doc.setFontSize(12);
   doc.text(mo.A,L,y,{maxWidth:75});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('vs',W/2,y,{align:'center'});doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text(mo.B,Rr,y,{align:'right',maxWidth:75});
   y+=4;doc.setDrawColor(226,232,240);doc.line(L,y,Rr,y);
-  y+=7;doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text('HOME: '+mo.A,L,y);
+  y+=7;doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text(mo.A,L,y);
   y+=4.5;doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(113,128,150);doc.text(HINT,L,y);doc.setTextColor(26,32,44);
   const tbl=(rows,startY)=>doc.autoTable({startY,head:[['#','Player Name','Pos',...mo.cols]],body:rows,foot:[['','TEAM TOTALS','',...mo.cols.map(()=>'')]],showFoot:'lastPage',theme:'grid',margin:{left:L,right:14},
     styles:{fontSize:8,cellPadding:1.6,lineColor:[203,213,224],lineWidth:.2,minCellHeight:6.6,textColor:[26,32,44]},
@@ -250,7 +250,7 @@ function drawSheet(doc,mo,first){
   doc.addPage();y=15;
   doc.setFillColor(237,242,247);doc.rect(L,y,Rr-L,8,'F');doc.setFont('helvetica','normal');doc.setFontSize(8);
   doc.text(mo.info.league+' - '+mo.A+' vs '+mo.B,L+2,y+5.3,{maxWidth:100});doc.text(mo.info.date+' | '+mo.info.time+' | '+mo.info.id,Rr-2,y+5.3,{align:'right'});
-  y+=15;doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text('AWAY: '+mo.B,L,y);
+  y+=15;doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text(mo.B,L,y);
   y+=4.5;doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(113,128,150);doc.text(HINT,L,y);doc.setTextColor(26,32,44);
   tbl(mo.away,y+2);
   y=doc.lastAutoTable.finalY+8;
@@ -290,9 +290,9 @@ function wordHTML(mo){
   return `<div style="page-break-after:always"><h3 align="center" style="margin:0">${esc(mo.info.league)}</h3><h1 align="center" style="margin:4pt 0">OFFICIAL SCORECARD</h1>
   <p style="background:#edf2f7;padding:4pt"><b>Date:</b> ${esc(mo.info.date)} &nbsp; <b>Time:</b> ${esc(mo.info.time)} &nbsp; <b>Venue:</b> ${esc(mo.info.venue)} &nbsp; <b>Game #:</b> ${mo.info.id}</p>
   <p style="font-size:14pt"><b>${esc(mo.A)}</b> &nbsp;vs&nbsp; <b>${esc(mo.B)}</b></p>
-  <p><b><i>HOME: ${esc(mo.A)}</i></b><br><span style="font-size:8pt;color:#718096">${esc(HINT)}</span></p>${tbl(mo.home,true)}</div>
+  <p><b><i>${esc(mo.A)}</i></b><br><span style="font-size:8pt;color:#718096">${esc(HINT)}</span></p>${tbl(mo.home,true)}</div>
   <div><p style="background:#edf2f7;padding:4pt;font-size:9pt">${esc(mo.info.league)} - ${esc(mo.A)} vs ${esc(mo.B)} | ${esc(mo.info.date)} | ${esc(mo.info.time)} | ${mo.info.id}</p>
-  <p><b><i>AWAY: ${esc(mo.B)}</i></b></p>${tbl(mo.away,true)}
+  <p><b><i>${esc(mo.B)}</i></b></p>${tbl(mo.away,true)}
   <p><b><i>SCORING BY PERIOD</i></b></p><table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%"><tr style="background:#2d3748;color:#fff"><th align="left">Team</th>${mo.heads.map(h=>`<th>${h}</th>`).join('')}</tr><tr><td><b>${esc(mo.A)}</b></td>${mo.ra.map(x=>`<td align="center"><b>${esc(x)||'&nbsp;'}</b></td>`).join('')}</tr><tr><td><b>${esc(mo.B)}</b></td>${mo.rb.map(x=>`<td align="center"><b>${esc(x)||'&nbsp;'}</b></td>`).join('')}</tr></table>
   ${mo.result?`<p style="background:#eaf1ff;padding:6pt"><b>FINAL RESULT:</b> ${esc(mo.result.text)}<br><b>Winner:</b> ${esc(mo.result.winner)}</p>`:''}
   <p><b><i>OFFICIALS</i></b></p><p>Referee: ${esc(mo.referee)||'______________________'} &nbsp; Signature: ______________________<br><br>Assistant Referee 1: ______________________ &nbsp; Signature: ______________________<br><br>Assistant Referee 2: ______________________ &nbsp; Signature: ______________________<br><br>Scorer: ______________________ &nbsp; Signature: ______________________</p>

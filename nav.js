@@ -161,13 +161,13 @@ const safeView=(name,fn)=>{
 
 /* ---- League tools, grouped by sport ---- */
 const teamCard=t=>{
-  const p=D.players.filter(x=>x.team===t.id).sort((a,b)=>a.no-b.no);
-  return `<div class="card" style="margin:8px 0"><div class="mc"><div><b>${esc(t.name)}</b> <span class="mut">${esc(lg(t.league).name)}${t.coach?', coach '+esc(t.coach):''}</span></div><div><button class="btn" onclick="X.ply('${t.id}')">＋ Add player</button> <button class="btn ghost dk sm" onclick="X.delT('${t.id}')">Delete</button></div></div>${p.length?p.map(x=>`<div>#${x.no} ${esc(x.name)} <span class="mut">${esc(x.pos)}</span> <button class="btn ghost dk sm" onclick="X.editP('${x.id}')">Edit</button> <a href="#" onclick="X.delP('${x.id}');return false">remove</a></div>`).join(''):'<div class="mut">No players yet. Use Add player to build this roster.</div>'}</div>`;
+  const p=D.players.filter(x=>x.team===t.id).sort((a,b)=>a.no-b.no),lim=(lg(t.league).rules||{}).roster;
+  return `<div class="card tcard"><div class="tc-head"><div class="tc-id"><b>${esc(t.name)}</b><span>${esc(lg(t.league).name)}${t.coach?' · Coach '+esc(t.coach):''}</span><small>${p.length} ${p.length===1?'player':'players'}${lim?' of '+lim:''}</small></div><div class="tc-acts"><button class="btn sm" onclick="X.ply('${t.id}')">＋ Add player</button><button class="btn sm danger-o" onclick="X.delT('${t.id}')">Delete team</button></div></div>${p.length?`<div class="tc-list">${p.map(x=>`<div class="tc-row"><span class="tc-no">#${esc(x.no)}</span><span class="tc-nm">${esc(x.name)}</span>${x.pos?`<span class="tc-pos">${esc(x.pos)}</span>`:''}<span class="tc-ra"><button class="btn ghost dk sm" onclick="X.editP('${x.id}')">Edit</button><button class="btn sm danger-o" onclick="X.delP('${x.id}')">Remove</button></span></div>`).join('')}</div>`:'<div class="mut tc-empty">No players yet. Use Add player or Paste a list of players.</div>'}</div>`;
 };
 safeView('teams',()=>{
   if(!D.leagues.length)return `<h2>Teams and players</h2>${empty('Create a league first, then register teams.')}`;
-  const bar=D.teams.length?`<div class="row"><button class="btn" onclick="X.addPlayer()">＋ Add player</button><button class="btn ghost dk" onclick="X.bulkP()">＋ Paste a list of players</button></div>`:'';
-  return `<h2>Teams and players</h2>${bar}<div class="row"><button class="btn" onclick="X.team()">Register team</button><button class="btn ghost dk" onclick="X.expCsv()">Export teams and players (CSV)</button></div>`
+  const has=D.teams.length>0;
+  return `<h2>Teams and players</h2><div class="tp-actions"><button class="btn" onclick="X.team()">＋ Register team</button>${has?'<button class="btn" onclick="X.addPlayer()">＋ Add player</button><button class="btn ghost dk" onclick="X.bulkP()">Paste a list of players</button>':''}<button class="btn ghost dk" onclick="X.expCsv()">Export to Excel (CSV)</button></div>`
     +sportBlocks(sp=>D.teams.filter(t=>lg(t.league).sport===sp),ts=>ts.map(teamCard).join(''),n=>`No ${n} teams yet.`,['team','teams']);
 });
 safeView('schedule',()=>{

@@ -76,3 +76,24 @@ New files: `nav.js`, `nav.css`. Changed: `index.html`, `account.js`, `sw.js`.
 - Teams, Schedule, Live scoring, Standings, Brackets, Awards, Committee and Reports show a Basketball label and a Volleyball label so the sports are not mixed.
 - League Dashboard restyled (greeting, summary tiles, Needs your attention, Today).
 - Script order: ... `account.js`, then `nav.js`. Hard refresh after uploading.
+
+## Update 2.2: live scoring, results, back button, pop-ups, standings
+
+New file: `live.js` (load after `nav.js`). Changed: `nav.css`, `index.html`, `sw.js`.
+
+- Live scoring console rebuilt. Tap +1 / +2 / +3 and pick the player who scored (turn "Ask which player scored" off for speed). Timeouts, substitutions and fouls sit under each team.
+- Referee, Scorer, Date and Notes are editable on the match page and save automatically.
+- After "Finish match": download the result as PDF, Word or Excel (CSV). Includes score by set/quarter, player points, team stats and officials.
+- Back button on every page, and the phone's back button works too.
+- All browser confirmations ("127.0.0.1 says") are now pop-ups, including after adding a player.
+- Standings use full words (Played, Wins, Losses, League Points, Points Scored, Points Allowed, Point Difference). Volleyball also shows Sets Won and Sets Lost.
+
+## Update 2.3: teams page, player forms, league rules
+
+New file: `forms.js` (load after `live.js`). Changed: `nav.js`, `nav.css`, `matches.js`, `live.js`, `index.html`, `sw.js`.
+
+- Scorecard PDF and Word: "HOME:" and "AWAY:" labels removed (team names only).
+- Teams and players page: aligned, consistently coloured buttons; each team card shows a clean player list (number, name, position, Edit, Remove).
+- Add / edit player: a taken jersey number (or missing name) turns the box red with a message inside the form. The form stays open until it is fixed.
+- Paste a list of players: live preview before saving, accepts "7, Name", "Name", "7 Name" or Excel paste, skips problems with a reason, and shows a result pop-up.
+- Edit league: shows only the rules for the chosen sport (basketball: quarters, minutes, overtime, fouls, timeouts; volleyball: sets, points per set, deciding set, win by, cap). The league wizard explains each sport's scoring.

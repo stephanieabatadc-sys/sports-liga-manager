@@ -3,6 +3,8 @@
 "start_url":"./index.html",
 "scope":"./",
 "display":"standalone",
+"id":"./index.html",
+"description":"Schedule, score and manage local leagues.",
 "theme_color":"#0F1E3A",
 "background_color":"#0F1E3A",
 "icons":[
