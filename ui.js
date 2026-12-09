@@ -42,3 +42,27 @@ function addToSettings(){
 const draw=render;render=function(){draw.apply(this,arguments);addToSettings()};
 addToSettings();
 })();
+
+/* Teams page: collapsible rosters */
+(function(){
+  const open=new Set();
+  function teamsUI(){
+    const v=document.getElementById('view');if(!v||V!=='teams')return;
+    const cards=[...v.querySelectorAll('.tcard')];if(!cards.length||v.querySelector('.tp-tools'))return;
+    cards.forEach(c=>{
+      const key=c.querySelector('.tc-id b').textContent+'|'+c.querySelector('.tc-id span').textContent,list=c.querySelector('.tc-list');
+      c.dataset.key=key;if(!list)return;
+      const t=document.createElement('button');t.type='button';t.className='btn ghost dk sm tc-tog';
+      const sync=()=>{const o=open.has(key);c.classList.toggle('closed',!o);t.textContent=o?'Hide players ▴':'Show players ▾'};
+      t.onclick=()=>{open.has(key)?open.delete(key):open.add(key);sync()};
+      c.querySelector('.tc-acts').prepend(t);sync();
+    });
+    const bar=document.createElement('div');bar.className='tp-tools';
+    bar.innerHTML='<input type="search" placeholder="Search team or player..." aria-label="Search teams"><button type="button" class="btn ghost dk sm" data-a="1">Expand all</button><button type="button" class="btn ghost dk sm" data-a="0">Collapse all</button>';
+    const first=v.querySelector('.tp-actions');(first||v.firstChild).after(bar);
+    bar.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase().trim();
+      cards.forEach(c=>{const hit=!q||c.textContent.toLowerCase().includes(q);c.style.display=hit?'':'none';if(q&&hit&&c.querySelector('.tc-list'))c.classList.remove('closed')})};
+    bar.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>cards.forEach(c=>{if(!c.querySelector('.tc-list'))return;b.dataset.a==='1'?open.add(c.dataset.key):open.delete(c.dataset.key);c.classList.toggle('closed',b.dataset.a!=='1');c.querySelector('.tc-tog').textContent=b.dataset.a==='1'?'Hide players ▴':'Show players ▾'}));
+  }
+  const prev=render;render=function(){prev.apply(this,arguments);teamsUI()};teamsUI();
+})();

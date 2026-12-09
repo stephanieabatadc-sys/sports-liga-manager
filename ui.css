@@ -96,3 +96,7 @@ img.ld-logo{object-fit:cover;padding:0}
 /* full badge on front page and login */
 .ld-badge{width:132px;height:132px;margin:0 0 18px;flex:none}
 .authx .badge{width:112px!important;height:112px!important;margin-inline:auto;border-radius:50%!important;box-shadow:none!important;background:url(images/logo.png) center/contain no-repeat!important}
+.tcard.closed .tc-list{display:none}
+.tcard.closed .tc-head{border-bottom:0}
+.tp-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tp-tools input{flex:1 1 220px;min-width:0;padding:10px 14px;border:1px solid var(--b);border-radius:999px;font:inherit;background:var(--c);color:var(--t)}

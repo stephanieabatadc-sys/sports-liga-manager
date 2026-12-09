@@ -36,6 +36,7 @@ const Auth = {
     const profile={id:user.id,user_id:user.id,email:user.email,username:user.email,
       name:user.user_metadata?.display_name||data.display_name||user.email,role:appRole,workspace_id:data.workspace_id};
     localStorage.setItem('slm_profile_cache_'+user.id,JSON.stringify(profile));
+    localStorage.setItem('slm_last_profile',JSON.stringify(profile));
     return profile;
   },
   async login(email,password,requestedRole){
@@ -48,6 +49,7 @@ const Auth = {
       if(requestedRole && x.role!==requestedRole) throw new Error('Choose the correct account role.');
       return {id:u,user_id:u,email:u,username:u,name:x.name,role:x.role,workspace_id:null};
     }
+    if(!navigator.onLine) throw new Error('You are offline. Signing in needs internet. Once signed in, the app keeps working offline on this device until you log out.');
     const {data,error}=await this.client.auth.signInWithPassword({email:email.trim(),password});
     if(error){
       if((error.message||'').toLowerCase().includes('email not confirmed')){
@@ -66,20 +68,27 @@ const Auth = {
   },
   async restore(){
     if(this.demo) return null;
-    await this.init();
-    const {data,error}=await this.client.auth.getSession();
-    if(error) throw error;
-    if(!data.session) return null;
-    try{return await this.profileFor(data.session.user);}
-    catch(e){
-      if(!navigator.onLine){
-        const cached=localStorage.getItem('slm_profile_cache_'+data.session.user.id);
-        if(cached) return JSON.parse(cached);
+    const last=()=>{try{return JSON.parse(localStorage.getItem('slm_last_profile')||'null')}catch(e){return null}};
+    try{
+      await this.init();
+      const {data,error}=await this.client.auth.getSession();
+      if(error) throw error;
+      if(!data.session) return navigator.onLine?null:last();
+      try{return await this.profileFor(data.session.user);}
+      catch(e){
+        if(!navigator.onLine){
+          const cached=localStorage.getItem('slm_profile_cache_'+data.session.user.id);
+          if(cached) return JSON.parse(cached);
+        }
+        throw e;
       }
+    }catch(e){
+      if(!navigator.onLine){const p=last();if(p)return p}
       throw e;
     }
   },
   async logout(){
+    try{localStorage.removeItem('slm_last_profile')}catch(e){}
     if(!this.demo && this.client){
       const {data}=await this.client.auth.getUser();
       if(data?.user) localStorage.removeItem('slm_profile_cache_'+data.user.id);
