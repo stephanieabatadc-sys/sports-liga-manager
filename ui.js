@@ -66,3 +66,69 @@ addToSettings();
   }
   const prev=render;render=function(){prev.apply(this,arguments);teamsUI()};teamsUI();
 })();
+
+/* ===== Basketball PDF layout shared by Scorecard and Match Result ===== */
+window.SLM_drawBB=function(doc,o){
+  const W=210,L=14,Rr=196,half=(Rr-L-6)/2,n=Math.max(o.home.length,o.away.length),fs=n>14?7.5:8.5,mh=n>14?5:6;
+  let y=14;const ink=()=>doc.setTextColor(26,32,44);ink();
+  doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(o.league,W/2,y,{align:'center'});
+  y+=7;doc.setFontSize(17);doc.text(o.title,W/2,y,{align:'center'});
+  y+=4;doc.setFillColor(237,242,247);doc.rect(L,y,Rr-L,8,'F');doc.setFontSize(8.5);doc.setFont('helvetica','normal');
+  doc.text(o.info.join('   |   '),L+2,y+5.3,{maxWidth:Rr-L-34});doc.text('Game #: '+o.id,Rr-2,y+5.3,{align:'right'});y+=13;
+  if(o.box){doc.setFillColor(234,241,255);doc.rect(L,y,Rr-L,27,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);
+    doc.text(o.A,L+5,y+9,{maxWidth:62});doc.text(o.B,Rr-5,y+9,{align:'right',maxWidth:62});
+    doc.setFontSize(28);doc.text(o.box.sa+'  -  '+o.box.sb,W/2,y+17,{align:'center'});doc.setFontSize(10.5);doc.text(o.box.text,W/2,y+24,{align:'center'});y+=33}
+  const tbl=(rows,x,name,sum)=>{doc.setFont('helvetica','bolditalic');doc.setFontSize(10.5);doc.text(name,x,y,{maxWidth:half});
+    doc.autoTable({startY:y+2,head:[['#','Player Name','PTS']],body:rows,foot:[['','TEAM TOTAL',sum>0?String(sum):'']],theme:'grid',margin:{left:x,right:W-x-half},tableWidth:half,
+      styles:{fontSize:fs,cellPadding:1.3,lineColor:[203,213,224],lineWidth:.2,minCellHeight:mh,textColor:[26,32,44]},headStyles:{fillColor:[15,30,58],textColor:255,halign:'center'},
+      footStyles:{fillColor:[255,255,255],textColor:[26,32,44],fontStyle:'bold'},alternateRowStyles:{fillColor:[241,245,249]},columnStyles:{0:{halign:'center',cellWidth:10},2:{halign:'center',cellWidth:16}}});
+    return doc.lastAutoTable.finalY};
+  const e1=tbl(o.home,L,o.A,o.tA),e2=tbl(o.away,L+half+6,o.B,o.tB);y=Math.max(e1,e2)+6;
+  const t2=(head,body,cw)=>{doc.autoTable({startY:y,head:[head],body,theme:'grid',margin:{left:L,right:14},styles:{fontSize:9,fontStyle:'bold',cellPadding:1.8,lineColor:[203,213,224],lineWidth:.2,textColor:[26,32,44],halign:'center'},headStyles:{fillColor:[15,30,58],textColor:255,fontSize:8.5},columnStyles:{0:{halign:'left',cellWidth:cw}}});y=doc.lastAutoTable.finalY+5};
+  t2(['Score by quarter',...o.heads],[[o.A,...o.ra],[o.B,...o.rb]],60);
+  if(o.ks)t2(['Team statistics',o.A,o.B],o.ks,60);
+  if(o.resultText||o.pog){const h=(o.resultText?7:0)+(o.pog?7:0)+3;doc.setFillColor(234,241,255);doc.rect(L,y,Rr-L,h,'F');doc.setFontSize(9.5);let yy=y+5.5;
+    if(o.resultText){doc.setFont('helvetica','bold');doc.text('FINAL RESULT',L+2,yy);doc.text(o.resultText,L+44,yy,{maxWidth:Rr-L-46});yy+=7}
+    if(o.pog){doc.setFont('helvetica','bold');doc.text('PLAYER OF THE GAME',L+2,yy);doc.text(o.pog.names+' - '+o.pog.pts+' pts',L+44,yy,{maxWidth:Rr-L-46})}y+=h+5}
+  if(y>262){doc.addPage();y=16}
+  doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text('OFFICIALS',L,y);y+=6.5;
+  o.officials.forEach(([lab,val])=>{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(lab+':',L,y);doc.line(L+38,y+1,L+98,y+1);if(val){doc.setFont('helvetica','bold');doc.text(val,L+40,y)}doc.setFont('helvetica','normal');doc.text('Signature:',L+104,y);doc.line(L+124,y+1,Rr,y+1);y+=7.5});
+};
+
+/* ===== Live scoring: shot clock, scroll keeping, split clock buttons ===== */
+(function(){
+  const SC={},K=id=>'slm_shot_'+id;
+  function sc(id){if(!SC[id]){let s=null;try{s=JSON.parse(localStorage.getItem(K(id)))}catch(e){}SC[id]=Object.assign({ms:24000,sync:true,viol:false},s||{},{own:false,last:Date.now()})}return SC[id]}
+  const keep=(id,s)=>{try{localStorage.setItem(K(id),JSON.stringify({ms:s.ms,sync:s.sync,viol:s.viol}))}catch(e){}};
+  const txt=ms=>ms>5000?String(Math.ceil(ms/1000)):(Math.max(ms,0)/1000).toFixed(1);
+  let ac=null;
+  function buzz(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=420;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.9)}catch(e){}}
+  function html(s){return `<div class="sc-row"><div class="sc-tile" id="sc-tile"><div class="sc-lab">SHOT CLOCK</div><div class="sc-val" id="sc-val">24</div></div><div class="sc-ctl"><div class="sc-btns"><button type="button" class="sc-btn pri" onclick="X.sc('r24')">RESET 24</button><button type="button" class="sc-btn" onclick="X.sc('r14')">RESET 14</button><button type="button" class="sc-btn sm" onclick="X.sc('-')" aria-label="Minus one second">-1</button><button type="button" class="sc-btn sm" onclick="X.sc('+')" aria-label="Plus one second">+1</button></div><label class="sc-sync"><input type="checkbox" id="sc-sync" ${s.sync?'checked':''} onchange="X.sc('sync',this.checked)"> Sync with game clock</label><button type="button" class="sc-btn" id="sc-own" onclick="X.sc('toggle')" hidden>Start shot clock</button></div></div><div class="sc-alert" id="sc-alert" role="alert" hidden>Shot Clock Violation – Turnover</div>`}
+  function paint(s,on){
+    const v=document.getElementById('sc-val');if(!v)return;
+    v.textContent=on?txt(s.ms):'--';
+    document.getElementById('sc-tile').className='sc-tile'+(s.viol?' viol':'')+(on?'':' off');
+    document.getElementById('sc-alert').hidden=!s.viol;
+    const own=document.getElementById('sc-own');own.hidden=s.sync;own.textContent=s.own?'Pause shot clock':'Start shot clock';
+  }
+  function slot(){const el=document.getElementById('sc-slot');if(!el||el.dataset.ok||!MID)return;el.dataset.ok=1;el.innerHTML=html(sc(MID))}
+  X.sc=(a,v)=>{const id=MID,s=sc(id);
+    if(a==='r24'){s.ms=24000;s.viol=false}else if(a==='r14'){s.ms=14000;s.viol=false}
+    else if(a==='+')s.ms=Math.min(24000,s.ms+1000);else if(a==='-')s.ms=Math.max(0,s.ms-1000);
+    else if(a==='sync'){s.sync=!!v;s.own=false}else if(a==='toggle')s.own=!s.own;
+    s.last=Date.now();keep(id,s);const m=mt(id);paint(s,!m||left(ck(m))>=24000)};
+  const oc=X.clk;X.clk=(id,a)=>{const m=mt(id),c=ck(m);if(a==='start'&&c.run)return;if(a==='pause'&&!c.run)return;return oc(id,(a==='start'||a==='pause')?'go':a)};
+  const op=X.per;X.per=async function(id){const r=await op.apply(this,arguments);const s=sc(id);s.ms=24000;s.viol=false;keep(id,s);return r};
+  setInterval(()=>{
+    const m=typeof MID!=='undefined'&&MID?mt(MID):null;if(!m||m.sport!=='basketball'||!document.getElementById('sc-val'))return;
+    const s=sc(MID),now=Date.now(),dt=now-(s.last||now);s.last=now;
+    const c=ck(m),on=left(c)>=24000;
+    if(on&&!s.viol&&(s.sync?c.run:s.own)){s.ms-=dt;
+      if(s.ms<=0){s.ms=0;s.viol=true;s.own=false;buzz();keep(MID,s);if(c.run)X.clk(MID,'pause')}
+      else if(!s._k||now-s._k>1000){s._k=now;keep(MID,s)}}
+    paint(s,on);
+  },100);
+  const r0=render;render=function(){
+    const k=V+'|'+MID,y=window.scrollY;r0.apply(this,arguments);slot();
+    if(y>0&&k===V+'|'+MID){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}};
+})();

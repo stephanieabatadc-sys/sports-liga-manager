@@ -228,34 +228,13 @@ function sheetModel(m){
   }
   let pog=null;
   if(bb&&done&&!m.forfeit){const all=[...D.players.filter(p=>p.team===m.a||p.team===m.b)].map(p=>({p,n:ps[p.id]||0})).filter(x=>x.n>0);if(all.length){const mx=Math.max(...all.map(x=>x.n));pog={pts:mx,names:all.filter(x=>x.n===mx).map(x=>x.p.name+' ('+nm(x.p.team)+')').join(' & ')}}}
-  return {bb,pog,has,tA:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.a)?n:0),0),tB:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.b)?n:0),0),info:{league:l.name||CFG.name,date:w.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),time:w.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),venue:m.court||l.venue||l.location||'',id:MIDF(m)},A,B,cols,home:roster(m.a),away:roster(m.b),heads,ra,rb,result,referee:l.referee||''};
+  const cc=m.cnt||{a:{},b:{}},kv=(t,k)=>done?String((cc[t]||{})[k]||0):'';
+  return {ks:[['Team fouls',kv('a','foul'),kv('b','foul')],['Timeouts',kv('a','to'),kv('b','to')]],bb,pog,has,tA:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.a)?n:0),0),tB:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.b)?n:0),0),info:{league:l.name||CFG.name,date:w.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),time:w.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),venue:m.court||l.venue||l.location||'',id:MIDF(m)},A,B,cols,home:roster(m.a),away:roster(m.b),heads,ra,rb,result,referee:l.referee||''};
 }
 const HINT="Played: fill in every box, 0 for none. Didn't play: leave the whole line empty. Team totals: add up each column.";
 function drawBB(doc,mo){
-  const W=doc.internal.pageSize.getWidth(),L=14,Rr=W-14,half=(Rr-L-6)/2;
-  let y=14;const ink=()=>doc.setTextColor(26,32,44);ink();
-  doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(mo.info.league,W/2,y,{align:'center'});
-  y+=7;doc.setFontSize(17);doc.text('OFFICIAL SCORECARD',W/2,y,{align:'center'});
-  y+=4;doc.setFillColor(237,242,247);doc.rect(L,y,Rr-L,8,'F');doc.setFontSize(8.5);doc.setFont('helvetica','normal');
-  doc.text('Date: '+mo.info.date,L+2,y+5.3);doc.text('Time: '+mo.info.time,L+62,y+5.3);doc.text('Venue: '+mo.info.venue,L+98,y+5.3,{maxWidth:50});doc.text('Game #: '+mo.info.id,Rr-2,y+5.3,{align:'right'});
-  y+=15;const tot=(k)=>mo.has?String(k):'';
-  const tbl=(rows,x,name,sum)=>{doc.setFont('helvetica','bolditalic');doc.setFontSize(10.5);doc.text(name,x,y,{maxWidth:half});
-    doc.autoTable({startY:y+2,head:[['#','Player Name','PTS']],body:rows,foot:[['','TEAM TOTAL',sum>0?String(sum):'']],theme:'grid',margin:{left:x,right:W-x-half},tableWidth:half,
-    styles:{fontSize:8.5,cellPadding:1.4,lineColor:[203,213,224],lineWidth:.2,minCellHeight:6,textColor:[26,32,44]},headStyles:{fillColor:[15,30,58],textColor:255,halign:'center'},
-    footStyles:{fillColor:[255,255,255],textColor:[26,32,44],fontStyle:'bold'},alternateRowStyles:{fillColor:[241,245,249]},columnStyles:{0:{halign:'center',cellWidth:10},2:{halign:'center',cellWidth:16}}});return doc.lastAutoTable.finalY};
-  const e1=tbl(mo.home,L,mo.A,mo.tA),e2=tbl(mo.away,L+half+6,mo.B,mo.tB);
-  y=Math.max(e1,e2)+7;
-  doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text('SCORING BY PERIOD',L,y);
-  doc.autoTable({startY:y+2,head:[['Team',...mo.heads]],body:[[mo.A,...mo.ra],[mo.B,...mo.rb]],theme:'grid',margin:{left:L,right:14},
-    styles:{fontSize:10,fontStyle:'bold',cellPadding:2.2,lineColor:[203,213,224],lineWidth:.2,textColor:[26,32,44],halign:'center'},headStyles:{fillColor:[15,30,58],textColor:255,fontSize:8.5},columnStyles:{0:{halign:'left',cellWidth:60}}});
-  y=doc.lastAutoTable.finalY+6;
-  if(mo.result){doc.setFillColor(234,241,255);doc.rect(L,y,Rr-L,mo.pog?21:13,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('FINAL RESULT',L+2,y+5);doc.setFontSize(10.5);doc.text(mo.result.text,L+2,y+10.3,{maxWidth:Rr-L-4});
-    if(mo.pog){doc.setFontSize(9);doc.text('PLAYER OF THE GAME',L+2,y+15.5);doc.setFontSize(10.5);doc.text(mo.pog.names+' - '+mo.pog.pts+' pts',L+44,y+15.5,{maxWidth:Rr-L-46})}
-    y+=(mo.pog?27:19)}
-  doc.setFont('helvetica','bolditalic');doc.setFontSize(10);doc.text('OFFICIALS',L,y);y+=6.5;
-  const line=(lab,val)=>{doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(lab+':',L,y);doc.line(L+38,y+1,L+98,y+1);if(val)doc.text(val,L+40,y);doc.text('Signature:',L+104,y);doc.line(L+124,y+1,Rr,y+1);y+=7.5};
-  line('Referee',mo.referee);line('Assistant Referee 1','');line('Assistant Referee 2','');line('Scorer','');
-  if(y<270){y+=1;doc.setFont('helvetica','bolditalic');doc.text('NOTES',L,y);y+=6;for(let i=0;i<2&&y<286;i++){doc.line(L,y,Rr,y);y+=7}}
+  window.SLM_drawBB(doc,{title:'OFFICIAL SCORECARD',league:mo.info.league,info:['Date: '+mo.info.date,'Time: '+mo.info.time,'Venue: '+mo.info.venue],id:mo.info.id,A:mo.A,B:mo.B,home:mo.home,away:mo.away,tA:mo.tA,tB:mo.tB,heads:mo.heads,ra:mo.ra,rb:mo.rb,
+    resultText:mo.result&&mo.result.text,pog:mo.pog,ks:mo.ks,officials:[['Referee',mo.referee],['Assistant Referee 1',''],['Assistant Referee 2',''],['Scorer','']]});
 }
 function drawSheet(doc,mo,first){
   if(!first)doc.addPage();

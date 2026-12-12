@@ -202,7 +202,10 @@ function consoleHTML(){
   const win=fin?(r.tot[0]>r.tot[1]?A:B):'';
   const pad=t=>ed?`<div class="lv-pad">${(bb?[1,2,3]:[1]).map(p=>`<button type="button" class="lv-pt" onclick="X.lvPt('${m.id}','${t}',${p})">+${p}${bb?'':' point'}</button>`).join('')}</div>`:'';
   const team=(t,name,k)=>`<div class="lv-team${fin&&win===name?' won':''}"><h3>${esc(name)}</h3><div class="lv-big">${big(k)}</div><div class="lv-sub">${bb?(fin?'Final score':'Total points'):(fin?'Sets won':'Sets won: <b>'+r.tot[k]+'</b>')}</div>${pad(t)}</div>`;
-  const mid=bb?`<div class="lv-mid"><div class="lv-lab">${m.period>(rules.periods||4)?'Overtime '+(m.period-(rules.periods||4)):'Quarter '+m.period+' of '+(rules.periods||4)}</div><div class="lv-clock" id="clk">${fmt(left(ck(m)))}</div>${ed?`<div class="lv-cbtn"><button type="button" class="btn sm" onclick="X.clk('${m.id}','go')">Start / pause</button><button type="button" class="btn ghost dk sm" onclick="X.clk('${m.id}','reset')">Reset</button></div>`:''}</div>`
+  const IC={start:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',reset:'<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'},LB={start:'Start clock',pause:'Pause clock',reset:'Reset clock'};
+  const icb=a=>`<button type="button" class="lv-ic${a==='start'?' pri':''}" aria-label="${LB[a]}" title="${LB[a]}" onclick="X.clk('${m.id}','${a}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${IC[a]}</svg></button>`;
+  const clockCard=bb?`<div class="card lv-clkcard"><div class="lv-ctop"><div><div class="lv-lab">${m.period>(rules.periods||4)?'Overtime '+(m.period-(rules.periods||4)):'Quarter '+m.period+' of '+(rules.periods||4)}</div><div class="lv-clock" id="clk">${fmt(left(ck(m)))}</div></div>${ed?`<div class="lv-cbtn">${icb('start')}${icb('pause')}${icb('reset')}</div>`:''}</div>${ed?'<div id="sc-slot"></div>':''}</div>`:'';
+  const mid=bb?''
     :`<div class="lv-mid"><div class="lv-lab">${fin?'Final':'Set '+setNo+' of '+(rules.bestOf||3)}</div>${fin?'':`<div class="lv-rule">First to ${need}<br>win by ${rules.margin||2}</div>`}</div>`;
   const ks=bb?[['foul','Team fouls'],['to','Timeouts']]:[['to','Timeouts'],['sub','Substitutions']];
   const stats=`<div class="lv-stats">${['a','b'].map(t=>`<div>${ks.map(k=>stepper(m,t,k[0],k[1],ed,c)).join('')}</div>`).join('')}</div>`;
@@ -220,7 +223,7 @@ function consoleHTML(){
   const fld=(k,lab,type,val,ph)=>`<label>${lab}<input type="${type}" value="${esc(val)}" placeholder="${ph||''}" ${can?'':'disabled'} onchange="X.lvInfo('${m.id}','${k}',this.value)"></label>`;
   const info=`<div class="card lv-card"><div class="lv-ih"><h3>Match sheet</h3><span id="lv-saved" class="lv-saved"></span></div><div class="lv-form">${fld('referee','Referee','text',o.referee,'Name of referee')}${fld('scorer','Scorer','text',o.scorer,'Name of scorer')}${fld('date','Date','date',o.date)}</div><label class="lv-notes">Notes (optional)<textarea rows="2" ${can?'':'disabled'} placeholder="Anything to record about this match" onchange="X.lvInfo('${m.id}','notes',this.value)">${esc(o.notes)}</textarea></label><p class="mut lv-hint">These details are saved automatically and printed on the downloaded result.</p></div>`;
   return `<div class="lv"><div class="lv-head"><div><div class="lv-eyebrow">${SPEM[m.sport]||''} ${SPN[m.sport]||esc(m.sport)} · ${esc(l.name||'')}</div><h2>${esc(A)} <span>vs</span> ${esc(B)}</h2><div class="mut">${new Date(m.at).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · ${esc(m.court||l.venue||'Venue TBD')}</div></div><span class="b ${statusCls}">${statusTxt}</span></div>
-  ${result}${ask}<div class="card lv-board">${team('a',A,0)}${mid}${team('b',B,1)}</div>${stats}${actions}${progress}${pcard}${log}${info}</div>`;
+  ${result}${ask}${clockCard}<div class="card lv-board${bb?' bb':''}">${team('a',A,0)}${mid}${team('b',B,1)}</div>${stats}${actions}${progress}${pcard}${log}${info}</div>`;
 }
 
 /* ================= 4. downloadable result ================= */
@@ -283,6 +286,16 @@ async function jsPDFLib(){
 }
 async function pdfResult(mo){
   const J=await jsPDFLib(),doc=new J({unit:'mm',format:'a4'}),W=210,L=14,R=196;let y=16;
+  if(mo.bb&&window.SLM_drawBB){
+    const m=mo.m,pts={},all=[...mo.pa,...mo.pb];all.forEach(r=>{pts[r.p.id]=r.pts});
+    const rows=t=>D.players.filter(p=>p.team===t).sort((a,b)=>a.no-b.no).map(p=>[String(p.no),p.name,pts[p.id]?String(pts[p.id]):'']);
+    const sum=t=>D.players.filter(p=>p.team===t).reduce((s,p)=>s+(pts[p.id]||0),0),mx=Math.max(0,...all.map(r=>r.pts));
+    window.SLM_drawBB(doc,{title:'MATCH RESULT',league:mo.league,info:[mo.sportName,mo.off.date,mo.time,mo.venue||'-'],id:mo.id,A:mo.A,B:mo.B,home:rows(m.a),away:rows(m.b),tA:sum(m.a),tB:sum(m.b),heads:mo.heads,ra:mo.rowA,rb:mo.rowB,
+      box:{sa:mo.score[0],sb:mo.score[1],text:mo.fin?'Winner: '+mo.winner:'Match not finished ('+mo.status+')'},ks:mo.ks,
+      pog:mo.fin&&!m.forfeit&&mx>0?{pts:mx,names:all.filter(r=>r.pts===mx).map(r=>r.p.name+' ('+nm(r.p.team)+')').join(' & ')}:null,
+      officials:[['Referee',mo.off.referee],['Scorer',mo.off.scorer]]});
+    doc.save(fname(mo,'pdf'));return;
+  }
   const ink=()=>doc.setTextColor(26,32,44),need=h=>{if(y+h>280){doc.addPage();y=16}};
   const tbl=(head,body,extra)=>{doc.autoTable({startY:y,head:[head],body,theme:'grid',margin:{left:L,right:14},styles:{fontSize:9.5,cellPadding:2.2,lineColor:[203,213,224],lineWidth:.2,textColor:[26,32,44]},headStyles:{fillColor:[31,45,77],textColor:255},alternateRowStyles:{fillColor:[241,245,249]},...(extra||{})});y=doc.lastAutoTable.finalY+7};
   const h3=t=>{need(20);doc.setFont('helvetica','bold');doc.setFontSize(11);ink();doc.text(t,L,y);y+=3};
