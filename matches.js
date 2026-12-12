@@ -233,7 +233,7 @@ function sheetModel(m){
 }
 const HINT="Played: fill in every box, 0 for none. Didn't play: leave the whole line empty. Team totals: add up each column.";
 function drawBB(doc,mo){
-  window.SLM_drawBB(doc,{title:'OFFICIAL SCORECARD',league:mo.info.league,info:['Date: '+mo.info.date,'Time: '+mo.info.time,'Venue: '+mo.info.venue],id:mo.info.id,A:mo.A,B:mo.B,home:mo.home,away:mo.away,tA:mo.tA,tB:mo.tB,heads:mo.heads,ra:mo.ra,rb:mo.rb,
+  window.SLM_drawBB(doc,{title:'OFFICIAL SCORECARD',league:mo.info.league,info:['Date: '+mo.info.date,'Time: '+mo.info.time,'Venue: '+mo.info.venue],id:mo.info.id,A:mo.A,B:mo.B,home:mo.home,away:mo.away,tA:mo.tA,tB:mo.tB,sA:mo.ra[mo.ra.length-1],sB:mo.rb[mo.rb.length-1],heads:mo.heads,ra:mo.ra,rb:mo.rb,
     resultText:mo.result&&mo.result.text,pog:mo.pog,ks:mo.ks,officials:[['Referee',mo.referee],['Assistant Referee 1',''],['Assistant Referee 2',''],['Scorer','']]});
 }
 function drawSheet(doc,mo,first){

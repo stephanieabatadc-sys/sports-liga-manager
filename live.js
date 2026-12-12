@@ -290,8 +290,8 @@ async function pdfResult(mo){
     const m=mo.m,pts={},all=[...mo.pa,...mo.pb];all.forEach(r=>{pts[r.p.id]=r.pts});
     const rows=t=>D.players.filter(p=>p.team===t).sort((a,b)=>a.no-b.no).map(p=>[String(p.no),p.name,pts[p.id]?String(pts[p.id]):'']);
     const sum=t=>D.players.filter(p=>p.team===t).reduce((s,p)=>s+(pts[p.id]||0),0),mx=Math.max(0,...all.map(r=>r.pts));
-    window.SLM_drawBB(doc,{title:'MATCH RESULT',league:mo.league,info:[mo.sportName,mo.off.date,mo.time,mo.venue||'-'],id:mo.id,A:mo.A,B:mo.B,home:rows(m.a),away:rows(m.b),tA:sum(m.a),tB:sum(m.b),heads:mo.heads,ra:mo.rowA,rb:mo.rowB,
-      box:{sa:mo.score[0],sb:mo.score[1],text:mo.fin?'Winner: '+mo.winner:'Match not finished ('+mo.status+')'},ks:mo.ks,
+    window.SLM_drawBB(doc,{title:'MATCH RESULT',league:mo.league,info:[mo.sportName,mo.off.date,mo.time,mo.venue||'-'],id:mo.id,A:mo.A,B:mo.B,home:rows(m.a),away:rows(m.b),tA:sum(m.a),tB:sum(m.b),sA:mo.score[0],sB:mo.score[1],heads:mo.heads,ra:mo.rowA,rb:mo.rowB,
+      resultText:mo.fin?mo.A+' '+mo.score[0]+' - '+mo.score[1]+' '+mo.B+'   |   Winner: '+mo.winner:'Match not finished ('+mo.status+')',ks:mo.ks,
       pog:(()=>{const wt=mo.score[0]>mo.score[1]?m.a:mo.score[1]>mo.score[0]?m.b:null,w=all.filter(r=>r.p.team===wt),wm=Math.max(0,...w.map(r=>r.pts));return mo.fin&&!m.forfeit&&wt&&wm>0?{pts:wm,names:w.filter(r=>r.pts===wm).map(r=>r.p.name+' ('+nm(r.p.team)+')').join(' & ')}:null})(),
       officials:[['Referee',mo.off.referee],['Scorer',mo.off.scorer]]});
     doc.save(fname(mo,'pdf'));return;

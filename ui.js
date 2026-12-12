@@ -69,6 +69,9 @@ addToSettings();
 
 /* ===== Basketball PDF layout shared by Scorecard and Match Result ===== */
 window.SLM_drawBB=function(doc,o){
+  /* points not given to a player are shown as one row so the team total matches the final score */
+  const oth=(rows,t,s)=>{s=+s||0;const d=s-t;if(d<=0)return rows;rows=rows.slice();const r=['','Other points (no player)',String(d)],i=rows.findIndex(x=>!x[1]);i>=0?rows[i]=r:rows.push(r);return rows};
+  o.home=oth(o.home,o.tA,o.sA);o.away=oth(o.away,o.tB,o.sB);if(+o.sA>o.tA)o.tA=+o.sA;if(+o.sB>o.tB)o.tB=+o.sB;
   const W=210,L=14,Rr=196,half=(Rr-L-6)/2,n=Math.max(o.home.length,o.away.length),fs=n>14?7.5:8.5,mh=n>14?5:6;
   let y=14;const ink=()=>doc.setTextColor(26,32,44);ink();
   doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(o.league,W/2,y,{align:'center'});
