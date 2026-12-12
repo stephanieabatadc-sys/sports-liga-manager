@@ -227,7 +227,7 @@ function sheetModel(m){
     result={winner:win,text:txt};
   }
   let pog=null;
-  if(bb&&done&&!m.forfeit){const all=[...D.players.filter(p=>p.team===m.a||p.team===m.b)].map(p=>({p,n:ps[p.id]||0})).filter(x=>x.n>0);if(all.length){const mx=Math.max(...all.map(x=>x.n));pog={pts:mx,names:all.filter(x=>x.n===mx).map(x=>x.p.name+' ('+nm(x.p.team)+')').join(' & ')}}}
+  if(bb&&done&&!m.forfeit&&r.tot[0]!==r.tot[1]){const wt=r.tot[0]>r.tot[1]?m.a:m.b;const all=[...D.players.filter(p=>p.team===wt)].map(p=>({p,n:ps[p.id]||0})).filter(x=>x.n>0);if(all.length){const mx=Math.max(...all.map(x=>x.n));pog={pts:mx,names:all.filter(x=>x.n===mx).map(x=>x.p.name+' ('+nm(x.p.team)+')').join(' & ')}}}
   const cc=m.cnt||{a:{},b:{}},kv=(t,k)=>done?String((cc[t]||{})[k]||0):'';
   return {ks:[['Team fouls',kv('a','foul'),kv('b','foul')],['Timeouts',kv('a','to'),kv('b','to')]],bb,pog,has,tA:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.a)?n:0),0),tB:Object.entries(ps).reduce((s,[id,n])=>s+(D.players.find(p=>p.id===id&&p.team===m.b)?n:0),0),info:{league:l.name||CFG.name,date:w.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),time:w.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),venue:m.court||l.venue||l.location||'',id:MIDF(m)},A,B,cols,home:roster(m.a),away:roster(m.b),heads,ra,rb,result,referee:l.referee||''};
 }
