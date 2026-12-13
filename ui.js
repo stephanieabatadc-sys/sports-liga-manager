@@ -131,7 +131,25 @@ window.SLM_drawBB=function(doc,o){
       else if(!s._k||now-s._k>1000){s._k=now;keep(MID,s)}}
     paint(s,on);
   },100);
+  /* update the live scoring screen in place (no full rebuild), so nothing flashes or jumps */
+  const setH=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML').set;
+  function morph(a,b){
+    if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
+    if(a.nodeType!==1){if(a.data!==b.data)a.data=b.data;return}
+    if(a.id==='sc-slot')return;
+    for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+    for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+    if(a.nodeName==='INPUT'){a.checked=b.checked;if(a.value!==b.value)a.value=b.value}
+    const ac=[...a.childNodes],bc=[...b.childNodes];
+    for(let i=0;i<bc.length;i++){i<ac.length?morph(ac[i],bc[i]):a.appendChild(bc[i].cloneNode(true))}
+    for(let i=ac.length-1;i>=bc.length;i--)ac[i].remove();
+  }
+  let last='';
   const r0=render;render=function(){
-    const k=V+'|'+MID,y=window.scrollY;r0.apply(this,arguments);slot();
-    if(y>0&&k===V+'|'+MID){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}};
+    const k=V+'|'+MID,v=document.getElementById('view'),y=window.scrollY;
+    const inPlace=V==='match'&&k===last&&v&&v.querySelector('.lv-clkcard');
+    if(inPlace)Object.defineProperty(v,'innerHTML',{configurable:true,set(h){const t=document.createElement('div');setH.call(t,h);v.querySelectorAll('.back-row,.back-btn').forEach(e=>e.remove());const oe=[...v.children],ne=[...t.children],key=e=>e.nodeName+'.'+e.className;if(oe.length===ne.length&&oe.every((e,i)=>key(e)===key(ne[i])))oe.forEach((e,i)=>morph(e,ne[i]));else{window.__fb=(window.__fb||0)+1;setH.call(v,h)}}});
+    try{r0.apply(this,arguments)}finally{if(inPlace)delete v.innerHTML}
+    slot();last=V+'|'+MID;
+    if(y>0&&k===last){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}};
 })();
