@@ -197,12 +197,13 @@ async function pdfLib(){
 }
 function sheetModel(m){
   const l=lg(m.league),sp=m.sport,bb=sp==='basketball',vb=sp==='volleyball',rl=l.rules||{};
-  const cols=bb?['PTS']:vb?['PTS','ACE','KILL','BLK','DIG','ERR']:['PTS'];
+  const cols=bb?['PTS']:vb?['PTS','ACE','KILL','BLK','DIG']:['PTS'];
   const w=new Date(m.at),A=nm(m.a),B=nm(m.b),r=calc(m),has=(m.events||[]).length>0&&!m.forfeit,done=m.status==='completed',ps=m.pstats||{};
   const roster=tid=>{
     const pl=D.players.filter(p=>p.team===tid).sort((a,b)=>a.no-b.no),n=Math.max(pl.length+(bb?1:2),bb?8:vb?14:4);
     if(bb){const rw=pl.map(p=>[String(p.no),p.name,ps[p.id]!=null?String(ps[p.id]):'']);while(rw.length<n)rw.push(['','','']);return rw}
-    const rows=pl.map(p=>[String(p.no),p.name,p.pos||'',...cols.map((c,i)=>i===0&&ps[p.id]!=null?String(ps[p.id]):'')]);
+    const vs=m.vst||{},KM={ACE:'ace',KILL:'kill',BLK:'blk',DIG:'dig'};
+    const rows=pl.map(p=>[String(p.no),p.name,p.pos||'',...cols.map((c,i)=>{if(i===0)return ps[p.id]!=null?String(ps[p.id]):'';const v=((vs[p.id]||{})[KM[c]])||0;return v?String(v):''})]);
     while(rows.length<n)rows.push(['','','',...cols.map(()=>'')]);
     return rows;
   };

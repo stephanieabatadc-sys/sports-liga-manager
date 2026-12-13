@@ -153,3 +153,36 @@ window.SLM_drawBB=function(doc,o){
     slot();last=V+'|'+MID;
     if(y>0&&k===last){scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y))}};
 })();
+
+/* ===== Volleyball: how the point was scored + digs ===== */
+(function(){
+  const askOn=()=>{try{return localStorage.getItem('slm_askplayer')!=='0'}catch(e){return true}};
+  const dlg=html=>new Promise(res=>{const d=document.getElementById('dlg');d.onclick=null;d.innerHTML=html;d.returnValue='';d.onclose=()=>res(d.returnValue);d.showModal()});
+  const squad=(m,t)=>D.players.filter(x=>x.team===(t==='a'?m.a:m.b)).sort((a,b)=>a.no-b.no);
+  const o=X.lvPt;
+  X.lvPt=async(id,t,p)=>{
+    const m=mt(id);if(!m||m.sport!=='volleyball'||!canScore(m)||m.status==='completed'||!askOn())return o(id,t,p);
+    const pl=squad(m,t);if(!pl.length)return o(id,t,p);
+    const r=await dlg(`<form method="dialog" class="pk"><h3>Who scored the point?</h3><p class="pk-sub">${esc(nm(t==='a'?m.a:m.b))}</p><div class="pk-grid">${pl.map(x=>`<button class="pk-p" value="${esc(x.id)}"><b>#${esc(x.no)}</b><span>${esc(x.name)}</span></button>`).join('')}</div><button class="btn ghost dk cfm-b" value="team">Team point (opponent error / no player)</button><button class="btn ghost dk cfm-b" value="x" formnovalidate>Cancel</button></form>`);
+    if(!r||r==='x')return;
+    if(r==='team')return X.pt(id,t,p);
+    const k=await dlg(`<form method="dialog" class="pk"><h3>How was the point scored?</h3><div class="pk-grid"><button class="pk-p" value="kill"><b>Spike</b><span>Attack kill</span></button><button class="pk-p" value="blk"><b>Block</b><span>Block point</span></button><button class="pk-p" value="ace"><b>Ace</b><span>Service ace</span></button><button class="pk-p" value="skip"><b>Other</b><span>Not sure</span></button></div><button class="btn ghost dk cfm-b" value="x" formnovalidate>Cancel</button></form>`);
+    if(!k||k==='x')return;
+    const n=m.events.length;await X.pt(id,t,p,r);
+    const m2=mt(id),e=m2.events[m2.events.length-1];
+    if(k!=='skip'&&m2.events.length>n&&e&&e.pl===r){e.k=k;m2.vst=m2.vst||{};const s=m2.vst[r]=m2.vst[r]||{};s[k]=(s[k]||0)+1;await save('matches',m2)}
+  };
+  const ou=X.undo;
+  X.undo=async id=>{const m=mt(id),e=m&&m.events&&m.events[m.events.length-1],n=m?m.events.length:0;const r=await ou(id);const m2=mt(id);
+    if(e&&e.k&&e.pl&&m2&&m2.events.length<n&&m2.vst&&m2.vst[e.pl]){m2.vst[e.pl][e.k]=Math.max(0,(m2.vst[e.pl][e.k]||0)-1);await save('matches',m2)}return r};
+  X.vbMore=async(id,t)=>{
+    const m=mt(id);if(!m||!canScore(m)||m.status==='completed')return;const pl=squad(m,t),d=document.getElementById('dlg');
+    if(!pl.length)return toast('This team has no players yet.',1);
+    const draw=()=>{d.innerHTML=`<form method="dialog" class="pk"><h3>Digs</h3><p class="pk-sub">${esc(nm(t==='a'?m.a:m.b))}</p><div class="vb-rows">${pl.map(x=>`<div class="vb-r"><span><b>#${esc(x.no)}</b> ${esc(x.name)}</span><span class="vb-c"><button type="button" data-p="${esc(x.id)}" data-d="-1" aria-label="Remove one dig">-</button><b>${((m.vst||{})[x.id]||{}).dig||0}</b><button type="button" data-p="${esc(x.id)}" data-d="1" aria-label="Add one dig">+</button></span></div>`).join('')}</div><button class="btn dk cfm-b" value="x">Done</button></form>`};
+    draw();d.returnValue='';
+    d.onclick=async e=>{const b=e.target.closest('button[data-p]');if(!b)return;e.preventDefault();
+      m.vst=m.vst||{};const s=m.vst[b.dataset.p]=m.vst[b.dataset.p]||{};s.dig=Math.max(0,(s.dig||0)+Number(b.dataset.d));
+      draw();try{await DB.put('matches',m)}catch(err){toast('Could not save: '+(err.message||err),1)}};
+    d.onclose=()=>{d.onclick=null};d.showModal();
+  };
+})();

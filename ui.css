@@ -136,3 +136,9 @@ img.ld-logo{object-fit:cover;padding:0}
 .sc-tile{min-width:88px}
 .sc-row .sc-btn[hidden]{display:none}
 .sc-btns{gap:5px}.sc-btn{font-size:12px;padding:7px 9px}
+.lv-more{width:100%;margin-top:8px;padding:9px 10px;border-radius:11px;border:1px dashed #6f93d6;background:transparent;color:var(--t);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vb-rows{max-height:52vh;overflow:auto;margin:8px 0 12px}
+.vb-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--b)}
+.vb-c{display:flex;align-items:center;gap:10px}
+.vb-c button{width:36px;height:36px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:var(--t);font-size:18px;cursor:pointer}
+.vb-c b{min-width:22px;text-align:center}

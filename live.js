@@ -200,7 +200,7 @@ function consoleHTML(){
   const gl=r.g||[],setNo=Math.min(gl.length+1,rules.bestOf||3),need=gl.length===(rules.bestOf||3)-1?rules.decider:rules.target;
   const statusCls=fin?'Completed':m.status==='live'?'Live':'Upcoming',statusTxt=fin?'Final':m.status==='live'?'Live':'Not started';
   const win=fin?(r.tot[0]>r.tot[1]?A:B):'';
-  const pad=t=>ed?`<div class="lv-pad">${(bb?[1,2,3]:[1]).map(p=>`<button type="button" class="lv-pt" onclick="X.lvPt('${m.id}','${t}',${p})">+${p}${bb?'':' point'}</button>`).join('')}</div>`:'';
+  const pad=t=>ed?`<div class="lv-pad">${(bb?[1,2,3]:[1]).map(p=>`<button type="button" class="lv-pt" onclick="X.lvPt('${m.id}','${t}',${p})">+${p}${bb?'':' point'}</button>`).join('')}${bb?'':`<button type="button" class="lv-more" onclick="X.vbMore('${m.id}','${t}')">+ Dig / more stats</button>`}</div>`:'';
   const team=(t,name,k)=>`<div class="lv-team${fin&&win===name?' won':''}"><h3>${esc(name)}</h3><div class="lv-big">${big(k)}</div><div class="lv-sub">${bb?(fin?'Final score':'Total points'):(fin?'Sets won':'Sets won: <b>'+r.tot[k]+'</b>')}</div>${pad(t)}</div>`;
   const IC={start:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',reset:'<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'},LB={start:'Start clock',pause:'Pause clock',reset:'Reset clock'};
   const icb=a=>`<button type="button" class="lv-ic${a==='start'?' pri':''}" aria-label="${LB[a]}" title="${LB[a]}" onclick="X.clk('${m.id}','${a}')"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${IC[a]}</svg></button>`;
