@@ -86,7 +86,7 @@ function acts(m){
    +(['upcoming','postponed'].includes(m.status)?`<button class="btn ghost dk sm" onclick="X.editMatchInfo('${m.id}')">Edit</button>`:'')
    +(m.status!=='completed'?`<button class="btn ghost dk sm" onclick="X.mstatus('${m.id}')">Status</button>`:'')
    +`<button class="btn ghost dk sm" onclick="X.sheet('${m.id}')">PDF</button>`
-   +(m.status!=='live'?`<button class="btn ghost dk sm" onclick="X.delM('${m.id}')">Delete</button>`:'')+`</div>`;
+   +`<button class="btn ghost dk sm" onclick="X.delM('${m.id}')">Delete</button>`+`</div>`;
 }
 const scoreOf=m=>m.forfeit?'Forfeit':(m.status==='live'||m.status==='completed')?sum(m):'-';
 
